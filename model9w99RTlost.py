@@ -1769,7 +1769,7 @@ def main(args):
             # 1. 首先使用missModel预测哪些slot有丢失车辆
             # 2. 根据预测结果确定需要修补的位置
             # 3. 使用前后车偏移方法进行数据修补
-            model_path = f"./tmpModes/model_missvehmultlabel_20260903_143007.keras"
+            model_path = f"./tmpModes/model_missvehmultlabel_20260903_143007.h5"
             missModel = load_model(model_path)
 
             

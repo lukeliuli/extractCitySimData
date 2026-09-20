@@ -1641,6 +1641,7 @@ def main(args):
         if args.model == 3:
             model_path = f"./tmpModes/idmmodel0_20260831_102055_0_0_300_0_epoch_11_mae_0.9731.keras"
             model_path = f"./models/idm_model0_20260910_065644_M0_T0_B1300_F0_epoch_1_mae_0.7541.keras"
+            #model_path = f"./models/idm_model0_20260912_124048_M0_T0_B1300_F0_epoch_13_mae_0.5639.keras"
             #model_path = f"./models/idm_model0_20260909_052137_M0_T0_B3900_F0_epoch_121_mae_1.4947.keras"
             
             mlpcfModel = load_model(model_path)
@@ -1650,6 +1651,8 @@ def main(args):
 
         if args.model == 4:
             model_pathT = f"./tmpModes/model1_reg_20260826_130038_1000_0_1172_0_mae_1.30.keras"
+            model_pathT = f"./models/model1_reg_20260912_181829_E8000_T0_B3908_F0_bestepoch_658_mae_1.03.keras"
+            
             mlpw99regModel = load_model(model_pathT,custom_objects={'rmse': rmse})
             modelVanishPredict = mlpw99regModel
             logger.info(f"加载回归模型成功")
@@ -1667,7 +1670,8 @@ def main(args):
             # 1. 首先使用missModel预测哪些slot有丢失车辆
             # 2. 根据预测结果确定需要修补的位置
             # 3. 使用前后车偏移方法进行数据修补
-            model_path = f"./tmpModes/model_missvehmultlabel_20260903_143007.keras"
+            model_path = f"./tmpModes/model_missvehmultlabel_20260903_143007.h5"
+           
             missModel = load_model(model_path)
 
             
