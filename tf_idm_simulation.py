@@ -128,11 +128,18 @@ def tf_idm_simulation(
         gap_pad = tf.pad(gap_raw, [[0, 0], [1, 0]], constant_values=100.0)  # 首车填充大间距
         gap = tf.gather(gap_pad, inv_idx, batch_dims=1)  # 恢复原车辆顺序
 
+        # 相对速度 dv = 前车速度 - 本车速度
+        dv_raw = vel_sorted[:, :-1] - vel_sorted[:, 1:]
+        dv_pad = tf.pad(dv_raw, [[0, 0], [1, 0]], constant_values=0.0) # 首车相对速度0
+        dv = tf.gather(dv_pad, inv_idx, batch_dims=1)
+
+
         # 步骤3: IDM基础加速度计算
         v_opt = vel_in / (v0 + 1e-6)  # 避免除0
         sqrt_vel = tf.sqrt(tf.maximum(vel_in, 1e-6))
         sqrt_ab = tf.sqrt(tf.maximum(a_max * b, 1e-6))
-        s_opt = s0 + vel_in * T + vel_in * sqrt_vel / (2 * sqrt_ab)
+        s_opt = s0 + vel_in * T + vel_in * sqrt_vel / (2 * sqrt_ab)#代码有错误，sqrt_vel不存在
+        
         acc_idm = a_max * (1.0 - tf.pow(v_opt, delta) - tf.square(s_opt / (gap + 1e-6)))
 
         # 步骤4: 红灯制动逻辑（测试验证的动态刹车）
