@@ -19,7 +19,7 @@ applsci-4751113 大修数据集重建脚本。
                                                   感知丢失场景数据集（在原 51 列上做槽位遮挡，附 scenario/undetected_count/row_id）
   - split_trajectory_disjoint.csv                 按轨迹互斥的 train/val/test 划分（trajectory 级）
   - split_signalcycle_disjoint.csv                按信号周期互斥的 train/val/test 划分
-  - build_summary.json                            全部统计（供 DATASET_REVISION.md 引用）
+  - build_summary.json                            全部统计（供 1+数据优化增强.md 引用）
 """
 import json
 import os
