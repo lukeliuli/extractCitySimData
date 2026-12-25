@@ -154,3 +154,108 @@ python ../model9idmRTlost.py --csv_path datasets/trainsamples_lane_5_6_7_revphas
 2. 修订相位是 `phase_from_tracks.py` 从轨迹反演的配时表（论文口径：车路协同已知配时）；其"未来状态"仅为该表内的真值，不含实时预测误差。
 3. 感知丢失场景是人工构造（随机/连续/持续/密度遮挡），不能替代真实感知失效数据；应按 R1.6 在论文中明确这一限制。
 4. 轨迹互斥划分的 test/val 轨迹数较少（4/4），多次训练统计应配合多种子重复（R1.1）。
+
+---
+
+# 7. 增加其他直行车道的排队样本（22/23/24）
+
+生成脚本：[build_straight_lane_augment.py](build_straight_lane_augment.py)；统计：[augment_summary.json](augment_summary.json)
+
+## 7.1 车道选择（只取纯直行）
+
+| 车道 | 方向/类型 | 长度 | 是否加入 | 原因 |
+|:---|:---|:---:|:---:|:---|
+| 5, 6, 7 | 西进口直行 | 48.8–49.3 m | 已有 | 原论文数据集 |
+| **22, 23, 24** | **东进口直行** | **50.1–50.4 m** | **新增** | 纯直行、长度 ≥20 m，满足 CitySimDataEnhance / `lane_roles.py` 排队提取规则 |
+| 14, 15, 31, 32, 33 | 南北向直行入口 | ~12 m | 排除 | 车道长度 < `MIN_QUEUE_LEN_M=20`，按人工规则不提取排队 |
+| 16 | 直行+右转混合 | 13.5 m | 排除 | 不是纯直行 |
+| 其余（12/13、17–21、25–30、34） | 左/右转 | — | 排除 | 不是直行 |
+
+所以新增直行车道只有 **22/23/24**。
+
+## 7.2 新样本生成口径（与原项目对齐）
+
+数据源：`CitySimDataEnhance/IntersectionA-01.csv`（轨迹） + `CitySimDataEnhance/l1_out/lane_signal_state.csv`（修订相位） + `output_lane_map/lanes_summary.csv`（车道几何）。
+
+- **红灯帧**：仅取修订相位 `lane_signal_state.csv` 中该车道状态=1 的帧；不再使用旧的"队首由停→动"检测。
+  - 22/23/24 修订相位：红 [0,13)、[1648,5557)、[7135,8164)、[8316,9000)；绿 [13,1648)、[5557,7135)、[8164,8316)。
+  - 与 5/6/7（红 [0,810)、[2733,6452)、[8271,9000)）为对向互补相位。
+- **`redLightRemainingTime`** = 当前红灯区间结束帧 − `frameNum`（帧 @30fps；与 §2 同公式）。
+- **位置口径**：`car_position`、`car_position_i` = 距停止线的距离（米，沿车道行驶方向，越小越靠近停止线），按升序写入 `car_position_0..19`、`car_speed_0..19`，空槽 -1，最多 20 辆。
+- **`time_to_vanish`** = 该车在本车道最后出现帧 − 当前帧（与原始 test1/test2 相同；已验证流水线同口径）。
+- **`min_speed`** = 该车在本车道的最小速度（m/s）。
+- **车道特征**（复刻 test1 原公式，而非 pipeline 的整车道统计）：
+  - `laneMaxSpeed` = 各车 maxSpeed 的 95 分位
+  - `laneAvgSpeed` = 各车 avgSpeed 的 50 分位
+  - `maxAcceleration` = 各车 max(diff(speed)/diff(frameNum)) 的 95 分位
+- 生成后再用**本项目训练过滤条件**筛选（`queued_vehicles ∈ [1,5]`、`time_to_vanish ≤ 900`、`time_to_vanish ≥ redLightRemainingTime`；`lost=0`）。
+
+## 7.3 新样本数量与过滤结果
+
+| 指标 | lane 22 | lane 23 | lane 24 | 合计 |
+|:---|---:|---:|---:|---:|
+| 红灯帧内原始样本（过滤前） | 13,196 | 15,306 | 12,525 | **41,027** |
+| 通过项目限制（过滤后） | 2,514 | 3,343 | 2,456 | **8,313** |
+
+- 过滤前 `queued_vehicles` 分布：`{0:12178, 1:10179, 2:7821, 3:5134, 4:4391, 5:1324}`
+- 过滤后 `queued_vehicles` 分布：`{1:2302, 2:2033, 3:1823, 4:1622, 5:533}`（全部在项目允许的 1..5 内）
+- 过滤后 `time_to_vanish` 范围：[86, 900] 帧；全部满足 `time_to_vanish ≥ redLightRemainingTime`。
+- 过滤后新样本总耗时/样本结构：每帧最多 20 车槽、无缺失。
+
+新车道特征值（原始公式）：
+
+| 车道 | laneMaxSpeed (m/s) | laneAvgSpeed (m/s) | maxAcceleration (m/s/frame) |
+|:---:|:---:|:---:|:---:|
+| 22 | 17.174 | 8.059 | 0.2483 |
+| 23 | 16.851 | 9.950 | 0.2097 |
+| 24 | 15.134 | 8.367 | 0.2566 |
+| 5/6/7（原） | 19.47–22.43 | 12.96–15.48 | 0.1816–0.2044 |
+
+## 7.4 输出文件
+
+| 文件 | 行数 | 说明 |
+|:---|---:|:---|
+| `datasets/straight_lanes_22_24_revphase.csv` | 41,027 | 仅新直行车道 22/23/24，原始 51 列 + `row_id` + `data_source` |
+| `datasets/straight_lanes_22_24_revphase_filtered.csv` | 8,313 | 上述通过本项目样本限制的样本 |
+| `datasets/trainsamples_straight_all_revphase.csv` | 61,464 | 原 5/6/7 修订相位（20,437）+ 新增 22/23/24（41,027），51 列 + `row_id` + `data_source` |
+| `datasets/trainsamples_straight_all_revphase_filtered.csv` | 16,220 | 原 5/6/7 修订过滤（7,907）+ 新增过滤（8,313）；**可直接作 `--csv_path`** |
+| `datasets/sample_conditions_augmented.csv` | 61,464 | 合并后的条件/轨迹/周期/分箱元数据 |
+| `datasets/split_trajectory_disjoint_augmented.csv` | — | 合并轨迹的 70/15/15 互斥划分表 |
+
+（`row_id` 规则：0–20436 为原 5/6/7 修订相位表；20437–61463 为新增 22/23/24 全量顺序；`data_source` 为 `orig_5_6_7_revphase` / `new_22_23_24_revphase`。）
+
+## 7.5 与原始数据集的差异汇总
+
+| 项目 | 原始 `trainsamples_lane_5_6_7.csv` | 修订+新增训练集（filtered） |
+|:---|:---:|:---:|
+| 车道数 | 3（5/6/7） | **6（5/6/7/22/23/24）** |
+| 全量样本行数 | 20,437 | 61,464 |
+| 通过项目过滤后行数 | 7,816（旧 red 口径） | **16,220**（5/6/7 修订 7,907 + 22/23/24 8,313） |
+| 相位来源 | 旧"队首停→动"时间（按车道 5/6/7 共用） | **修订相位表** `lane_signal_state.csv`；东西向互补（22/23/24 与 5/6/7 相序相反） |
+| `redLightRemainingTime` | 最大值 2826，均值 673.6 | 5/6/7 修订：均值 609.3；22/23/24 按 22–24 红灯区间 |
+| 进入过滤后的纬度 | 只含西进口直行 | 西进口 + **东进口直行**；覆盖两种相反相位/不同流量特征 |
+| 车道动力学特征 | laneMaxSpeed 19.47–22.43；laneAvgSpeed 12.96–15.48 | 新增 22–24 车道 laneMaxSpeed 15.13–17.17、laneAvgSpeed 8.06–9.95（数值更低），与原车道的差异提供了跨进口泛化测试样本 |
+| 数据列 | 51 列（`carID`…`min_speed`） | 原 51 列 + `row_id` + `data_source`（模型只取显式特征列，兼容） |
+| 新增样本合规 | — | 过滤后全部满足 `queued 1..5`、`ttv ≤ 900`、`ttv ≥ redTime`，无 NaN，槽位排序合法 |
+
+## 7.6 训练前的必要代码映射
+
+新车道 22/23/24 未在原 `model9*RTlost.py` 的 `LANE_POS_MAP` 中，直接加载时 `intersection_pos` 会是 NaN。以下为**手动修改建议**（本次未自动改代码）：
+
+```python
+LANE_POS_MAP = {5: 53.05, 6: 53.13, 7: 53.30,
+                22: 50.15, 23: 50.10, 24: 50.44}
+```
+
+三个文件（`model9idmRTlost.py` / `model9w99RTlost.py` / `model9fvdmRTlost.py`）及 `modelsLostReg.py` 中同名映射都需同步（取值取自 `lanes_summary.csv` 的 `length_m`，使 `intersection_pos − car_position` 得到距车道起点位置，保证排队判断与生成口径一致）。
+
+## 7.7 使用方式
+
+```bash
+# 直接加载已经过项目过滤的合并训练集（推荐）
+python ../model9idmRTlost.py \
+  --csv_path datasets/trainsamples_straight_all_revphase_filtered.csv \
+  --model 0 --trainvalmode 0 --nC 0 --epochs 300 ...
+```
+
+说明：`--csv_path` 需写成相对当前模型脚本可访问的路径（上例假设在 paperMajorReviseCode 目录执行或在同目录调整相对路径）。

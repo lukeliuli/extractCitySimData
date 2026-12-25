@@ -1,0 +1,107 @@
+{
+  "added_lanes": [
+    22,
+    23,
+    24
+  ],
+  "excluded_straight_lanes": {
+    "14,15,31,32,33": "南北向直行入口，车道长度约 12m < MIN_QUEUE_LEN_M=20m，按 CitySimDataEnhance/lane_roles 规则不提取排队",
+    "16": "直行+右转混合车道，不是纯直行"
+  },
+  "new_rows_raw": 41027,
+  "new_rows_filtered": 8313,
+  "new_rows_raw_by_lane": {
+    "23": 15306,
+    "22": 13196,
+    "24": 12525
+  },
+  "new_rows_filtered_by_lane": {
+    "23": 3343,
+    "22": 2514,
+    "24": 2456
+  },
+  "new_queued_raw": {
+    "0": 12178,
+    "1": 10179,
+    "2": 7821,
+    "3": 5134,
+    "4": 4391,
+    "5": 1324
+  },
+  "new_queued_filtered": {
+    "1": 2302,
+    "2": 2033,
+    "3": 1823,
+    "4": 1622,
+    "5": 533
+  },
+  "new_ttv_min_max": [
+    0.0,
+    3761.0
+  ],
+  "new_ttv_filtered_min_max": [
+    86.0,
+    900.0
+  ],
+  "lane_stats_new": {
+    "22": {
+      "laneMaxSpeed": 17.174134864263973,
+      "laneAvgSpeed": 8.058818749378396,
+      "maxAcceleration": 0.24828718232308078,
+      "n_cars": 33
+    },
+    "23": {
+      "laneMaxSpeed": 16.85085565254016,
+      "laneAvgSpeed": 9.949576667549797,
+      "maxAcceleration": 0.2096862318331892,
+      "n_cars": 38
+    },
+    "24": {
+      "laneMaxSpeed": 15.134148497128912,
+      "laneAvgSpeed": 8.367144110097339,
+      "maxAcceleration": 0.25663030488570654,
+      "n_cars": 30
+    }
+  },
+  "lane_stats_old_recomputed": {
+    "5": {
+      "laneMaxSpeed": 22.427859610406315,
+      "laneAvgSpeed": 15.480119536477666,
+      "maxAcceleration": 0.204440126823956
+    },
+    "6": {
+      "laneMaxSpeed": 20.494886263934927,
+      "laneAvgSpeed": 12.96109892076096,
+      "maxAcceleration": 0.1976612754669702
+    },
+    "7": {
+      "laneMaxSpeed": 19.46529067583189,
+      "laneAvgSpeed": 13.05464416798368,
+      "maxAcceleration": 0.181604413479719
+    }
+  },
+  "augmented_full_rows": 61464,
+  "augmented_filtered_rows": 16220,
+  "orig_567_revphase_filtered_rows": 7907,
+  "new_filtered_rows": 8313,
+  "cycle_id_counts_new": {
+    "-1": 208,
+    "0": 38845,
+    "1": 18,
+    "2": 1956
+  },
+  "trajectory_split_counts_augmented": {
+    "train": 44706,
+    "val": 10790,
+    "test": 5968,
+    "unassigned": 0
+  },
+  "lane_pos_map_required": {
+    "5": 53.05,
+    "6": 53.13,
+    "7": 53.3,
+    "22": 50.15,
+    "23": 50.1,
+    "24": 50.44
+  }
+}
