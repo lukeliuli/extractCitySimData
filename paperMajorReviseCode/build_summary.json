@@ -1,0 +1,264 @@
+{
+  "original_csv": "E:\\myCodes\\extractCitySimData\\trainsamples_lane_5_6_7.csv",
+  "state_csv": "E:\\myCodes\\CitySimDataEnhance\\l1_out\\lane_signal_state.csv",
+  "raw_csv": "E:\\myCodes\\CitySimDataEnhance\\IntersectionA-01.csv",
+  "original_rows": 20437,
+  "original_cols": 51,
+  "lanes": [
+    5,
+    6,
+    7
+  ],
+  "phase": {
+    "red_remaining_original": {
+      "min": 1.0,
+      "p50": 478.0,
+      "mean": 673.5709252825757,
+      "max": 2826.0
+    },
+    "red_remaining_revised": {
+      "min": 0.0,
+      "p50": 428.0,
+      "mean": 609.2536575818368,
+      "max": 2710.0
+    },
+    "delta_revised_minus_original": {
+      "min": -116.0,
+      "p50": -50.0,
+      "mean": -64.31726770073885,
+      "max": 0.0
+    },
+    "corr_original_vs_revised": 0.9988774676303072,
+    "revised_red_rows": 19108,
+    "revised_green_rows_set_zero": 1329,
+    "cycle_frames": {
+      "5": 5642,
+      "6": 5642,
+      "7": 5642
+    },
+    "intervals": [
+      {
+        "lane": 5,
+        "state": "red",
+        "start_frame": 0,
+        "end_frame": 810,
+        "start_s": 0.0,
+        "end_s": 27.0,
+        "dur_s": 27.0
+      },
+      {
+        "lane": 5,
+        "state": "green",
+        "start_frame": 810,
+        "end_frame": 2733,
+        "start_s": 27.0,
+        "end_s": 91.1,
+        "dur_s": 64.1
+      },
+      {
+        "lane": 5,
+        "state": "red",
+        "start_frame": 2733,
+        "end_frame": 6452,
+        "start_s": 91.1,
+        "end_s": 215.067,
+        "dur_s": 123.967
+      },
+      {
+        "lane": 5,
+        "state": "green",
+        "start_frame": 6452,
+        "end_frame": 8271,
+        "start_s": 215.067,
+        "end_s": 275.7,
+        "dur_s": 60.633
+      },
+      {
+        "lane": 5,
+        "state": "red",
+        "start_frame": 8271,
+        "end_frame": 9000,
+        "start_s": 275.7,
+        "end_s": 300.0,
+        "dur_s": 24.3
+      },
+      {
+        "lane": 6,
+        "state": "red",
+        "start_frame": 0,
+        "end_frame": 810,
+        "start_s": 0.0,
+        "end_s": 27.0,
+        "dur_s": 27.0
+      },
+      {
+        "lane": 6,
+        "state": "green",
+        "start_frame": 810,
+        "end_frame": 2733,
+        "start_s": 27.0,
+        "end_s": 91.1,
+        "dur_s": 64.1
+      },
+      {
+        "lane": 6,
+        "state": "red",
+        "start_frame": 2733,
+        "end_frame": 6452,
+        "start_s": 91.1,
+        "end_s": 215.067,
+        "dur_s": 123.967
+      },
+      {
+        "lane": 6,
+        "state": "green",
+        "start_frame": 6452,
+        "end_frame": 8271,
+        "start_s": 215.067,
+        "end_s": 275.7,
+        "dur_s": 60.633
+      },
+      {
+        "lane": 6,
+        "state": "red",
+        "start_frame": 8271,
+        "end_frame": 9000,
+        "start_s": 275.7,
+        "end_s": 300.0,
+        "dur_s": 24.3
+      },
+      {
+        "lane": 7,
+        "state": "red",
+        "start_frame": 0,
+        "end_frame": 810,
+        "start_s": 0.0,
+        "end_s": 27.0,
+        "dur_s": 27.0
+      },
+      {
+        "lane": 7,
+        "state": "green",
+        "start_frame": 810,
+        "end_frame": 2733,
+        "start_s": 27.0,
+        "end_s": 91.1,
+        "dur_s": 64.1
+      },
+      {
+        "lane": 7,
+        "state": "red",
+        "start_frame": 2733,
+        "end_frame": 6452,
+        "start_s": 91.1,
+        "end_s": 215.067,
+        "dur_s": 123.967
+      },
+      {
+        "lane": 7,
+        "state": "green",
+        "start_frame": 6452,
+        "end_frame": 8271,
+        "start_s": 215.067,
+        "end_s": 275.7,
+        "dur_s": 60.633
+      },
+      {
+        "lane": 7,
+        "state": "red",
+        "start_frame": 8271,
+        "end_frame": 9000,
+        "start_s": 275.7,
+        "end_s": 300.0,
+        "dur_s": 24.3
+      }
+    ]
+  },
+  "filters": {
+    "queue_len_distribution": {
+      "0": 10690,
+      "1": 3422,
+      "2": 2025,
+      "3": 1720,
+      "4": 1720,
+      "5": 860
+    },
+    "orig_kept": 7816,
+    "rev_kept": 7907,
+    "kept_both": 7816,
+    "added_by_revision": 91,
+    "removed_by_revision": 0,
+    "orig_red_removed": 8705,
+    "rev_red_removed": 2147
+  },
+  "trajectories": {
+    "n_raw_segments": 485,
+    "n_sample_trajectories": 26,
+    "unassigned_rows": 0,
+    "split_counts_rows": {
+      "train": 12697,
+      "val": 5024,
+      "test": 2716,
+      "unassigned": 0
+    },
+    "split_counts_trajectories": {
+      "train": 18,
+      "val": 4,
+      "test": 4
+    }
+  },
+  "cycle_split": {
+    "val": 10747,
+    "train": 6898,
+    "test": 2792
+  },
+  "cycle_id_counts": {
+    "-1": 10747,
+    "0": 6898,
+    "1": 2792
+  },
+  "scenarios": {
+    "miss_rand1": 6325,
+    "miss_rand2": 4300,
+    "miss_consec2": 4300,
+    "miss_density": 6325,
+    "miss_persistent": 6325
+  },
+  "condition_strata": {
+    "queue_len_bin": {
+      "0": 10690,
+      "1": 3422,
+      "4+": 2580,
+      "2": 2025,
+      "3": 1720
+    },
+    "target_position_bin": {
+      ">=40m": 11525,
+      "30-40m": 2911,
+      "10-20m": 2851,
+      "20-30m": 2149,
+      "<10m": 1001
+    },
+    "remaining_red_bin": {
+      ">20s": 7208,
+      "(10,20]s": 5429,
+      "(0,5]s": 3363,
+      "(5,10]s": 3108,
+      "0(green)": 1329
+    }
+  },
+  "outputs": [
+    "miss_consec2.csv",
+    "miss_density.csv",
+    "miss_persistent.csv",
+    "miss_rand1.csv",
+    "miss_rand2.csv",
+    "phase_features_lanes567.csv",
+    "phase_intervals_lanes567.csv",
+    "sample_conditions.csv",
+    "split_signalcycle_disjoint.csv",
+    "split_trajectory_disjoint.csv",
+    "trainsamples_lane_5_6_7_revphase.csv",
+    "trainsamples_lane_5_6_7_revphase_filtered.csv"
+  ]
+}
