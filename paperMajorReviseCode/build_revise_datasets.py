@@ -11,7 +11,7 @@ applsci-4751113 大修数据集重建脚本。
 
 输出（本目录下 datasets/）：
   - trainsamples_lane_5_6_7_revphase.csv          原始 51 列 + row_id，仅 redLightRemainingTime 用修订相位重算
-  - trainsamples_lane_5_6_7_revphase_filtered.csv 按原训练过滤条件（queued>5或==0、ttv>900、ttv<redTime）过滤后的样本
+  - trainsamples_lane_5_6_7_revphase_filtered.csv 按规则过滤（queued 1..5、ttv<=900、ttv>=redTime、redTime>0）后的样本
   - phase_features_lanes567.csv                   (frameNum,lane) 粒度的修订相位特征（含未来 1..10s 红灯）
   - phase_intervals_lanes567.csv                  修订相位红/绿区间
   - sample_conditions.csv                         每个原始样本的轨迹 ID/信号周期 ID/条件分箱/两套互斥划分
@@ -243,8 +243,10 @@ def main():
 
     cond_q = (queued > 5) | (queued == 0)
     cond_v = ttv > 30 * 30
-    keep_orig = ~(cond_q | cond_v | (ttv < red_orig))
-    keep_rev = ~(cond_q | cond_v | (ttv < red_rev))
+    cond_red = red_orig <= 0
+    keep_orig = ~(cond_q | cond_v | (ttv < red_orig) | cond_red)
+    cond_red_rev = red_rev <= 0
+    keep_rev = ~(cond_q | cond_v | (ttv < red_rev) | cond_red_rev)
     rev_f = rev[keep_rev].reset_index(drop=True)
     rev_f.to_csv(out('trainsamples_lane_5_6_7_revphase_filtered.csv'), index=False, encoding='utf-8-sig')
 

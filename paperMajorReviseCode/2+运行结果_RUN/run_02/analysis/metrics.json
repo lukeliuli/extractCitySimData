@@ -1,0 +1,56 @@
+{
+  "run": 2,
+  "label": "resnetMlp_straight",
+  "model": "ResNet-MLP",
+  "dataset": "trainsamples_straight_all_revphase_filtered.csv",
+  "config": {
+    "csv_path": "datasets/trainsamples_straight_all_revphase_filtered.csv",
+    "epochs": 2000,
+    "patience": 100,
+    "batch_size": 1300,
+    "lr": 0.0001,
+    "unit": 128,
+    "layNum": 32,
+    "dt": 0.1,
+    "model": 1,
+    "trainvalmode": 0,
+    "fixdata": 0,
+    "nC": 0,
+    "goffset": 1
+  },
+  "rows_before_filter": 15386,
+  "rows_after_filter": 15386,
+  "n_train": 9231,
+  "n_val": 3077,
+  "n_test": 3078,
+  "test": {
+    "mae": 0.346,
+    "mse": 0.2026,
+    "rmse": 0.45
+  },
+  "train": {
+    "mae": 0.3404,
+    "mse": 0.2016,
+    "rmse": 0.4489
+  },
+  "val": {
+    "mae": 0.3324,
+    "mse": 0.1942,
+    "rmse": 0.4437
+  },
+  "best_epoch": 1152,
+  "early_stopped": true,
+  "stopped_epoch": 1252,
+  "best_val_mae": 0.3324,
+  "start_time": "2026-12-26 16:46:01",
+  "end_time": "2026-12-26 17:22:40",
+  "duration_seconds": 2199.0,
+  "duration_hms": "36m39s",
+  "actual_epochs": 1252,
+  "seconds_per_epoch": 1.76,
+  "estimated_full_seconds": 3520.0,
+  "final_model_file": "model1_reg_20261226_164601_2000_0_1300_0_mae_0.33.keras",
+  "completed": true,
+  "log_file": "2+运行结果_RUN\\run_02\\logs\\full_mlp_straight_stdout.log",
+  "model_file": "2+运行结果_RUN\\run_02\\models\\model1_reg_20261226_164601_2000_0_1300_0_mae_0.33.keras"
+}

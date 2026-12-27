@@ -1,0 +1,79 @@
+{
+  "selected_turn_lanes": [
+    3,
+    4,
+    20,
+    21
+  ],
+  "selection_rule": "role=in, move=turn, signal=True, length>=20m; outer turn (8/25/34) unsignalized; 12/13/29/30 short; 16 mixed",
+  "lane_pos_map_turn": {
+    "3": 49.54,
+    "4": 49.32,
+    "20": 48.14,
+    "21": 50.36
+  },
+  "full_rows": 96371,
+  "filtered_rows": 15119,
+  "full_by_lane": {
+    "3": 41455,
+    "4": 37790,
+    "20": 904,
+    "21": 16222
+  },
+  "filtered_by_lane": {
+    "3": 6460,
+    "4": 6769,
+    "21": 1890
+  },
+  "filtered_queued": {
+    "1": 3883,
+    "2": 3550,
+    "3": 3191,
+    "4": 2376,
+    "5": 2119
+  },
+  "filtered_ttv_range": [
+    90,
+    900
+  ],
+  "filtered_red_remaining_range": [
+    1,
+    811
+  ],
+  "lane_stats": {
+    "3": {
+      "laneMaxSpeed": 11.445,
+      "laneAvgSpeed": 7.3186,
+      "maxAcceleration": 0.35723,
+      "n_cars": 33,
+      "length_m": 49.54,
+      "lat_abs_p95": 0.537
+    },
+    "4": {
+      "laneMaxSpeed": 13.1014,
+      "laneAvgSpeed": 7.2182,
+      "maxAcceleration": 0.31429,
+      "n_cars": 32,
+      "length_m": 49.32,
+      "lat_abs_p95": 0.532
+    },
+    "20": {
+      "laneMaxSpeed": 14.114,
+      "laneAvgSpeed": 2.7942,
+      "maxAcceleration": 0.36368,
+      "n_cars": 7,
+      "length_m": 48.14,
+      "lat_abs_p95": 0.669
+    },
+    "21": {
+      "laneMaxSpeed": 13.3497,
+      "laneAvgSpeed": 3.323,
+      "maxAcceleration": 0.44738,
+      "n_cars": 17,
+      "length_m": 50.36,
+      "lat_abs_p95": 0.602
+    }
+  },
+  "all_lanes_full_rows": 157835,
+  "all_lanes_filtered_rows": 30505
+}

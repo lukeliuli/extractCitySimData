@@ -81,8 +81,8 @@
     }
   },
   "augmented_full_rows": 61464,
-  "augmented_filtered_rows": 16220,
-  "orig_567_revphase_filtered_rows": 7907,
+  "augmented_filtered_rows": 15386,
+  "orig_567_revphase_filtered_rows": 7073,
   "new_filtered_rows": 8313,
   "cycle_id_counts_new": {
     "-1": 208,

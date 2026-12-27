@@ -179,7 +179,7 @@ def main():
     queued = compute_queued_for_rows(new_df)
     ttv = new_df['time_to_vanish'].to_numpy(float)
     red_t = new_df['redLightRemainingTime'].to_numpy(float)
-    keep = ~(((queued > 5) | (queued == 0)) | (ttv > 900) | (ttv < red_t))
+    keep = ~(((queued > 5) | (queued == 0)) | (ttv > 900) | (ttv < red_t) | (red_t <= 0))
     new_f = new_df[keep].reset_index(drop=True)
 
     # 输出：新车道全量 / 过滤后

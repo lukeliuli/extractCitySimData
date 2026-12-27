@@ -224,3 +224,6 @@ models/
 ex*/
 *.jpg
 *.jpeg
+
+# Office temp lock files
+~$*

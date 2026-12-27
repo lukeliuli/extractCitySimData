@@ -184,10 +184,10 @@
       "5": 860
     },
     "orig_kept": 7816,
-    "rev_kept": 7907,
-    "kept_both": 7816,
-    "added_by_revision": 91,
-    "removed_by_revision": 0,
+    "rev_kept": 7073,
+    "kept_both": 7016,
+    "added_by_revision": 57,
+    "removed_by_revision": 800,
     "orig_red_removed": 8705,
     "rev_red_removed": 2147
   },
@@ -248,6 +248,11 @@
     }
   },
   "outputs": [
+    "dataset_diff_lanes.csv",
+    "dataset_diff_queued.csv",
+    "dataset_diff_rows.csv",
+    "dataset_diff_slot_occupancy.csv",
+    "dataset_diff_summary.csv",
     "miss_consec2.csv",
     "miss_density.csv",
     "miss_persistent.csv",
@@ -256,9 +261,20 @@
     "phase_features_lanes567.csv",
     "phase_intervals_lanes567.csv",
     "sample_conditions.csv",
+    "sample_conditions_augmented.csv",
+    "sample_conditions_turn.csv",
     "split_signalcycle_disjoint.csv",
     "split_trajectory_disjoint.csv",
+    "split_trajectory_disjoint_augmented.csv",
+    "straight_lanes_22_24_revphase.csv",
+    "straight_lanes_22_24_revphase_filtered.csv",
     "trainsamples_lane_5_6_7_revphase.csv",
-    "trainsamples_lane_5_6_7_revphase_filtered.csv"
+    "trainsamples_lane_5_6_7_revphase_filtered.csv",
+    "trainsamples_straight_all_revphase.csv",
+    "trainsamples_straight_all_revphase_filtered.csv",
+    "trainsamples_straight_turn_all_revphase.csv",
+    "trainsamples_straight_turn_all_revphase_filtered.csv",
+    "turn_lanes_3_4_20_21_revphase.csv",
+    "turn_lanes_3_4_20_21_revphase_filtered.csv"
   ]
 }

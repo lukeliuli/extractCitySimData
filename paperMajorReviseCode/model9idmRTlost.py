@@ -15,7 +15,20 @@ import tensorflow as tf
 from tensorflow.keras import mixed_precision
 from tensorflow.keras.models import Model
 from tensorflow.keras.layers import Input, Dense, BatchNormalization, ReLU, Add, Dropout
-from tensorflow.keras.optimizers import Adam, Adadelta, SGD, Adamax, RMSprop, AdamW
+from tensorflow.keras.optimizers import Adam, Adadelta, SGD, Adamax, RMSprop
+try:
+    from tensorflow.keras.optimizers import AdamW
+except ImportError:
+    # 兼容远程 TF 2.10：AdamW 位于 experimental 子模块
+    from tensorflow.keras.optimizers.experimental import AdamW
+
+
+def make_adamw(learning_rate, weight_decay=1e-5):
+    """TF 2.10 experimental AdamW 默认 jit_compile=True，远程缺少 ptxas 会导致 XLA 失败；此处关闭 JIT。"""
+    try:
+        return AdamW(learning_rate=learning_rate, weight_decay=weight_decay, jit_compile=False)
+    except TypeError:
+        return AdamW(learning_rate=learning_rate, weight_decay=weight_decay)
 from tensorflow.keras.callbacks import EarlyStopping
 from sklearn.model_selection import train_test_split
 from sklearn.cluster import KMeans
@@ -595,7 +608,7 @@ def rmse(y_true, y_pred):
 
 # ===================== 模型0训练：Wiedemann 99 仿真嵌套端到端训练 =====================
 
-def train_model_mlp_cf(X_train, y_train, raw_train, train_dataset, val_dataset, raw_cols, args, dt):
+def train_model_mlp_cf(X_train, y_train, raw_train, train_dataset, val_dataset, raw_cols, args, dt, test_dataset=None):
     """
     MLP+Wiedemann 99 参数端到端训练
     :param X_train: 训练特征
@@ -634,7 +647,7 @@ def train_model_mlp_cf(X_train, y_train, raw_train, train_dataset, val_dataset, 
         t_mul=2.0,                         # 每周期时长翻倍
         m_mul=0.5,                         # 每周期峰值 LR 减半
         alpha=initial_lr * 0.001)          # 周期末最低 LR（≈0）
-    optimizer = AdamW(learning_rate=lr_schedule, weight_decay=1e-5) # 现阶段比较好
+    optimizer = make_adamw(lr_schedule, 1e-5) # 现阶段比较好
         
 
 
@@ -777,6 +790,7 @@ def train_model_mlp_cf(X_train, y_train, raw_train, train_dataset, val_dataset, 
     best_val_mae = float('inf')
     best_epoch = 0
     best_save_path = ""
+    best_weights = None
 
     total_batches = tf.data.experimental.cardinality(train_dataset).numpy()
     for epoch in range(args.epochs):
@@ -870,6 +884,7 @@ def train_model_mlp_cf(X_train, y_train, raw_train, train_dataset, val_dataset, 
                     f"_epoch_{best_epoch}_mae_{best_val_mae:.4f}.keras"
                 )
                 model.save(best_save_path)
+                best_weights = model.get_weights()
                 logging.info(f"New best model saved (min val MAE): {best_save_path}")
 
             if  epoch % 30 == 0:
@@ -889,6 +904,30 @@ def train_model_mlp_cf(X_train, y_train, raw_train, train_dataset, val_dataset, 
 
             gc.collect()
 
+            # patience：验证集 MAE 连续 args.patience 个 epoch 未改善即早停（按 epoch 差计）
+            if best_epoch > 0 and (epoch + 1 - best_epoch) >= args.patience:
+                logging.info(
+                    f"Early stopping: validation MAE has not improved for {args.patience} epochs "
+                    f"(best epoch {best_epoch}, best val MAE {best_val_mae:.4f})."
+                )
+                break
+
+    # 恢复最佳验证权重，并在独立测试集上评估
+    if best_weights is not None:
+        model.set_weights(best_weights)
+        logging.info(f"Restored best validation weights from epoch {best_epoch} (val MAE {best_val_mae:.4f})")
+    if test_dataset is not None:
+        logging.info("\n===== 测试集评估开始 =====")
+        test_errs = []
+        for xb, yb, rb in test_dataset:
+            errs, pred_y, nn_out = val_step(xb, yb, rb)
+            test_errs.append(errs.numpy())
+        test_errs = np.concatenate([e.flatten() for e in test_errs])
+        test_mse = np.mean(np.square(test_errs))
+        test_rmse = np.sqrt(test_mse)
+        test_mae = np.mean(np.abs(test_errs))
+        logging.info(f"Test Results - RMSE: {test_rmse:.4f}, MAE: {test_mae:.4f}, MSE: {test_mse:.4f}")
+
     # 模型保存
     make_dir_safe(DIR_TMP_MODEL)
     timestamp = generate_timestamp()
@@ -906,7 +945,7 @@ def train_model_mlp_cf(X_train, y_train, raw_train, train_dataset, val_dataset, 
 from tensorflow.keras.callbacks import LambdaCallback
 
 
-def train_model_mlp_reg(X_train, y_train, raw_train, train_dataset, val_dataset, raw_cols, args, dt, raw_val=None):
+def train_model_mlp_reg(X_train, y_train, raw_train, train_dataset, val_dataset, raw_cols, args, dt, raw_val=None, test_dataset=None):
     """
     MLP直接回归预测消失时间
     :param X_train: 训练特征
@@ -928,12 +967,14 @@ def train_model_mlp_reg(X_train, y_train, raw_train, train_dataset, val_dataset,
         X_train.shape[1], output_dim_vanish, args.unit, args.layNum
     )
 
-    # 优化器配置
+    # 优化器配置（与旧日志 resnet-MLP 基线一致：AdamW + 总步数指数衰减）
+    steps_per_epoch = max(1, len(X_train) // args.batch_size)
+    total_steps = steps_per_epoch * args.epochs
     lr_schedule = tf.keras.optimizers.schedules.ExponentialDecay(
-        args.lr, decay_steps=100, decay_rate=0.99, staircase=True
+        args.lr, decay_steps=max(1, total_steps - 10), decay_rate=0.99, staircase=True
     )
-    optimizer = Adam(learning_rate=lr_schedule)
-    
+    optimizer = make_adamw(lr_schedule, 1e-5)
+
     # 模型编译
     model_vanish_reg.compile(
         optimizer=optimizer,
@@ -941,11 +982,11 @@ def train_model_mlp_reg(X_train, y_train, raw_train, train_dataset, val_dataset,
         metrics=['mae', rmse]
     )
 
-    # 早停策略
+    # 早停策略：验证集 MAE 连续 args.patience 个 epoch 未改善即停止（恢复最佳权重）
     early_stop = EarlyStopping(
-        monitor='val_loss', 
-        patience=100, 
-        restore_best_weights=True, 
+        monitor='val_mae',
+        patience=args.patience,
+        restore_best_weights=True,
         verbose=1
     )
 
@@ -975,7 +1016,7 @@ def train_model_mlp_reg(X_train, y_train, raw_train, train_dataset, val_dataset,
         validation_data=val_dataset,
         epochs=args.epochs,
         verbose=1,
-        callbacks=[cb],
+        callbacks=[cb, early_stop],
         shuffle=True
     )
 
@@ -989,6 +1030,11 @@ def train_model_mlp_reg(X_train, y_train, raw_train, train_dataset, val_dataset,
     logging.info(
         f"Validation Set - MAE: {val_mae:.4f}, MSE: {val_loss:.4f}, RMSE: {val_rmse:.4f}"
     )
+    if test_dataset is not None:
+        test_loss, test_mae, test_rmse = model_vanish_reg.evaluate(test_dataset, verbose=0)
+        logging.info(
+            f"Test Set - MAE: {test_mae:.4f}, MSE: {test_loss:.4f}, RMSE: {test_rmse:.4f}"
+        )
 
     # 模型保存
     make_dir_safe(DIR_TMP_MODEL)
@@ -1378,7 +1424,7 @@ def main(args):
     # ===================== 2. 生成缺失数据样本 =====================
     # ===================== 3. 样本合并与过滤 =====================
     # 选择训练验证模式
-    if args.trainvalmode == 0 | args.trainvalmode == 2 | args.trainvalmode == 3:
+    if args.trainvalmode in (0, 2, 3):
         df_all = df1
     if args.trainvalmode == 1:
         logger.info("生成缺失车辆样本...")
@@ -1508,16 +1554,21 @@ def main(args):
         # 3. 应用掩码过滤（同步过滤三个数组，保持维度一致）
         X, y, raw_data_for_sim = X[mask], y[mask], raw_data_for_sim[mask]
 
-        # 划分训练验证集
-        X_train, X_val, y_train, y_val, raw_train, raw_val = train_test_split(
-            X, y, raw_data_for_sim, 
-            test_size=args.test_size, 
+        # 60% train / 20% val / 20% test 随机划分（固定 random_state=42）
+        X_train, X_tmp, y_train, y_tmp, raw_train, raw_tmp = train_test_split(
+            X, y, raw_data_for_sim,
+            test_size=0.4,
+            random_state=42
+        )
+        X_val, X_test, y_val, y_test, raw_val, raw_test = train_test_split(
+            X_tmp, y_tmp, raw_tmp,
+            test_size=0.5,
             random_state=42
         )
 
         logger.info(
             f"vanishTime数据集构建完成 - 训练集: {len(X_train)} 样本, "
-            f"验证集: {len(X_val)} 样本"
+            f"验证集: {len(X_val)} 样本, 测试集: {len(X_test)} 样本 (60/20/20 random_state=42)"
         )
 
     if args.trainvalmode == 2:
@@ -1600,26 +1651,35 @@ def main(args):
 
         val_dataset = tf.data.Dataset.from_tensor_slices((X_val, y_val, raw_val))
         val_dataset = val_dataset.batch(args.batch_size).prefetch(tf.data.AUTOTUNE)
-        
+
+        test_dataset = None
+        if args.trainvalmode == 0:
+            test_dataset = tf.data.Dataset.from_tensor_slices((X_test, y_test, raw_test))
+            test_dataset = test_dataset.batch(args.batch_size).prefetch(tf.data.AUTOTUNE)
+
         train_model_mlp_cf(
             X_train, y_train, raw_train,
             train_dataset, val_dataset, raw_cols,
-            args, dt
+            args, dt, test_dataset=test_dataset
         )
 
     elif args.model == 1:
-        # 模型1：MLP直接回归
-        args.batch_size = X_train.shape[0]
+        # 模型1：MLP直接回归（按旧日志保持命令行 batch_size，不再强行设为全量训练集大小）
         train_dataset = tf.data.Dataset.from_tensor_slices((X_train, y_train))
         train_dataset = train_dataset.batch(args.batch_size, drop_remainder=True).prefetch(tf.data.AUTOTUNE)
         
         val_dataset = tf.data.Dataset.from_tensor_slices((X_val, y_val))
         val_dataset = val_dataset.batch(args.batch_size).prefetch(tf.data.AUTOTUNE)
-        
+
+        test_dataset = None
+        if args.trainvalmode == 0:
+            test_dataset = tf.data.Dataset.from_tensor_slices((X_test, y_test))
+            test_dataset = test_dataset.batch(args.batch_size).prefetch(tf.data.AUTOTUNE)
+
         train_model_mlp_reg(
             X_train, y_train, raw_train,
             train_dataset, val_dataset, raw_cols,
-            args, dt, raw_val=raw_val
+            args, dt, raw_val=raw_val, test_dataset=test_dataset
         )
     elif args.model == 2:
         # 模型2：MLP+预测丢失slot的multlabel
@@ -1759,6 +1819,7 @@ if __name__ == "__main__":
     parser.add_argument('--csv_path', type=str, default='trainsamples_lane_5_6_7.csv', 
                         help='训练数据CSV文件路径')
     parser.add_argument('--epochs', type=int, default=10, help='训练轮数')
+    parser.add_argument('--patience', type=int, default=100, help='早停耐心值（epoch）：验证MAE连续patience个epoch未改善即停止')
     parser.add_argument('--batch_size', type=int, default=8, help='批处理大小')
     parser.add_argument('--lr', type=float, default=0.0001, help='学习率')
     parser.add_argument('--test_size', type=float, default=0.9, help='验证集比例')
