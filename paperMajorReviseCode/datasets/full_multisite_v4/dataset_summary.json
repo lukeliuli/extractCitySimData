@@ -1,0 +1,1132 @@
+{
+  "created_at": "2026-12-28 11:30:13",
+  "sites": [
+    "A01",
+    "A02",
+    "A03",
+    "A05",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12"
+  ],
+  "lanes": [
+    5,
+    6,
+    7,
+    22,
+    23,
+    24
+  ],
+  "rows_total": 150677,
+  "trajectories_total": 245,
+  "cycles_total": 74,
+  "rows_by_site": {
+    "A01": 15217,
+    "A02": 17690,
+    "A03": 14435,
+    "A05": 13705,
+    "A07": 13339,
+    "A08": 21757,
+    "A09": 17011,
+    "A10": 10726,
+    "A11": 15426,
+    "A12": 11371
+  },
+  "rows_by_lane": {
+    "5": 10808,
+    "6": 12050,
+    "7": 17978,
+    "22": 37597,
+    "23": 39749,
+    "24": 32495
+  },
+  "rows_by_site_lane": {
+    "A01_L5": 1316,
+    "A01_L6": 2608,
+    "A01_L7": 3149,
+    "A01_L22": 2462,
+    "A01_L23": 3291,
+    "A01_L24": 2391,
+    "A02_L6": 1476,
+    "A02_L7": 2268,
+    "A02_L22": 5323,
+    "A02_L23": 6529,
+    "A02_L24": 2094,
+    "A03_L5": 1934,
+    "A03_L6": 2218,
+    "A03_L7": 2419,
+    "A03_L22": 3113,
+    "A03_L23": 2745,
+    "A03_L24": 2006,
+    "A05_L5": 1449,
+    "A05_L6": 2243,
+    "A05_L7": 2288,
+    "A05_L22": 2001,
+    "A05_L23": 3161,
+    "A05_L24": 2563,
+    "A07_L5": 1670,
+    "A07_L6": 1360,
+    "A07_L7": 1321,
+    "A07_L22": 3158,
+    "A07_L23": 2480,
+    "A07_L24": 3350,
+    "A08_L5": 1701,
+    "A08_L6": 976,
+    "A08_L7": 2468,
+    "A08_L22": 5177,
+    "A08_L23": 5522,
+    "A08_L24": 5913,
+    "A09_L22": 6153,
+    "A09_L23": 5396,
+    "A09_L24": 5462,
+    "A10_L5": 1383,
+    "A10_L6": 793,
+    "A10_L7": 773,
+    "A10_L22": 2713,
+    "A10_L23": 2702,
+    "A10_L24": 2362,
+    "A11_L5": 794,
+    "A11_L6": 50,
+    "A11_L7": 801,
+    "A11_L22": 4652,
+    "A11_L23": 5418,
+    "A11_L24": 3711,
+    "A12_L5": 561,
+    "A12_L6": 326,
+    "A12_L7": 2491,
+    "A12_L22": 2845,
+    "A12_L23": 2505,
+    "A12_L24": 2643
+  },
+  "queue_len_counts": {
+    "1": 52231,
+    "2": 40673,
+    "3": 28750,
+    "4": 22404,
+    "5": 6619
+  },
+  "time_to_vanish_s": {
+    "min": 2.8666666666666667,
+    "p50": 18.433333333333334,
+    "mean": 18.402983202479476,
+    "p95": 28.8,
+    "max": 30.0
+  },
+  "red_remaining_s": {
+    "min": 0.03333333333333333,
+    "p50": 10.733333333333333,
+    "mean": 11.053804716933133,
+    "p95": 22.433333333333334,
+    "max": 27.166666666666668
+  },
+  "main_distance_to_stop_m": {
+    "min": 7.403698712318189,
+    "p50": 22.927027080759387,
+    "mean": 24.82992603806278,
+    "p95": 44.92910014750064,
+    "max": 51.333401035099875
+  },
+  "site_attrs": {
+    "A01": {
+      "site": "A01",
+      "raw_rows_all_lanes": 414975,
+      "per_lane": {
+        "5": {
+          "raw_rows_lane": 5990,
+          "candidate_main_rows": 3297,
+          "queued_pass": 1369,
+          "ttv_le_900_pass": 1316,
+          "ttv_ge_red_pass": 1316,
+          "rows_filtered": 1316,
+          "laneMaxSpeed": 22.427859610406312,
+          "laneAvgSpeed": 15.480119536477666,
+          "maxAcceleration": 0.20444012682395601
+        },
+        "6": {
+          "raw_rows_lane": 11100,
+          "candidate_main_rows": 7784,
+          "queued_pass": 3246,
+          "ttv_le_900_pass": 2608,
+          "ttv_ge_red_pass": 2608,
+          "rows_filtered": 2608,
+          "laneMaxSpeed": 20.494886263934927,
+          "laneAvgSpeed": 12.96109892076096,
+          "maxAcceleration": 0.19766127546697032
+        },
+        "7": {
+          "raw_rows_lane": 11768,
+          "candidate_main_rows": 8407,
+          "queued_pass": 4298,
+          "ttv_le_900_pass": 3340,
+          "ttv_ge_red_pass": 3149,
+          "rows_filtered": 3149,
+          "laneMaxSpeed": 19.465290675831895,
+          "laneAvgSpeed": 13.05464416798368,
+          "maxAcceleration": 0.18160441347971906
+        },
+        "22": {
+          "raw_rows_lane": 17943,
+          "candidate_main_rows": 13131,
+          "queued_pass": 9128,
+          "ttv_le_900_pass": 2828,
+          "ttv_ge_red_pass": 2462,
+          "rows_filtered": 2462,
+          "laneMaxSpeed": 17.174134864263973,
+          "laneAvgSpeed": 8.058818749378396,
+          "maxAcceleration": 0.24828718232308078
+        },
+        "23": {
+          "raw_rows_lane": 20531,
+          "candidate_main_rows": 15241,
+          "queued_pass": 11325,
+          "ttv_le_900_pass": 3421,
+          "ttv_ge_red_pass": 3291,
+          "rows_filtered": 3291,
+          "laneMaxSpeed": 16.85085565254016,
+          "laneAvgSpeed": 9.949576667549797,
+          "maxAcceleration": 0.2096862318331892
+        },
+        "24": {
+          "raw_rows_lane": 17533,
+          "candidate_main_rows": 12599,
+          "queued_pass": 8227,
+          "ttv_le_900_pass": 2697,
+          "ttv_ge_red_pass": 2391,
+          "rows_filtered": 2391,
+          "laneMaxSpeed": 15.134148497128912,
+          "laneAvgSpeed": 8.367144110097339,
+          "maxAcceleration": 0.25663030488570654
+        }
+      }
+    },
+    "A02": {
+      "site": "A02",
+      "raw_rows_all_lanes": 331825,
+      "per_lane": {
+        "5": {
+          "raw_rows_lane": 5947,
+          "candidate_main_rows": 5292,
+          "queued_pass": 0,
+          "ttv_le_900_pass": 0,
+          "ttv_ge_red_pass": 0,
+          "rows_filtered": 0,
+          "laneMaxSpeed": 22.10874691484202,
+          "laneAvgSpeed": 19.42480830628179,
+          "maxAcceleration": 0.20903152228472774
+        },
+        "6": {
+          "raw_rows_lane": 11341,
+          "candidate_main_rows": 9812,
+          "queued_pass": 4053,
+          "ttv_le_900_pass": 1476,
+          "ttv_ge_red_pass": 1476,
+          "rows_filtered": 1476,
+          "laneMaxSpeed": 21.55001241321789,
+          "laneAvgSpeed": 19.27682061271368,
+          "maxAcceleration": 0.18024734044040258
+        },
+        "7": {
+          "raw_rows_lane": 15190,
+          "candidate_main_rows": 13650,
+          "queued_pass": 7705,
+          "ttv_le_900_pass": 2268,
+          "ttv_ge_red_pass": 2268,
+          "rows_filtered": 2268,
+          "laneMaxSpeed": 19.710108759853817,
+          "laneAvgSpeed": 17.948611806312655,
+          "maxAcceleration": 0.22777186693845716
+        },
+        "22": {
+          "raw_rows_lane": 27936,
+          "candidate_main_rows": 23158,
+          "queued_pass": 18196,
+          "ttv_le_900_pass": 5323,
+          "ttv_ge_red_pass": 5323,
+          "rows_filtered": 5323,
+          "laneMaxSpeed": 16.754413957243138,
+          "laneAvgSpeed": 10.25772561848563,
+          "maxAcceleration": 0.25462730126252175
+        },
+        "23": {
+          "raw_rows_lane": 30944,
+          "candidate_main_rows": 25529,
+          "queued_pass": 20073,
+          "ttv_le_900_pass": 6529,
+          "ttv_ge_red_pass": 6529,
+          "rows_filtered": 6529,
+          "laneMaxSpeed": 15.594622790021894,
+          "laneAvgSpeed": 10.390390994142908,
+          "maxAcceleration": 0.2579847830948294
+        },
+        "24": {
+          "raw_rows_lane": 15161,
+          "candidate_main_rows": 12168,
+          "queued_pass": 6487,
+          "ttv_le_900_pass": 2094,
+          "ttv_ge_red_pass": 2094,
+          "rows_filtered": 2094,
+          "laneMaxSpeed": 17.69591631627271,
+          "laneAvgSpeed": 9.438636840994718,
+          "maxAcceleration": 0.27573567046007813
+        }
+      }
+    },
+    "A03": {
+      "site": "A03",
+      "raw_rows_all_lanes": 343344,
+      "per_lane": {
+        "5": {
+          "raw_rows_lane": 6290,
+          "candidate_main_rows": 4973,
+          "queued_pass": 2202,
+          "ttv_le_900_pass": 1934,
+          "ttv_ge_red_pass": 1934,
+          "rows_filtered": 1934,
+          "laneMaxSpeed": 21.426754400583743,
+          "laneAvgSpeed": 10.553352156055066,
+          "maxAcceleration": 0.24494864885594791
+        },
+        "6": {
+          "raw_rows_lane": 9440,
+          "candidate_main_rows": 7335,
+          "queued_pass": 2494,
+          "ttv_le_900_pass": 2218,
+          "ttv_ge_red_pass": 2218,
+          "rows_filtered": 2218,
+          "laneMaxSpeed": 24.04810049819865,
+          "laneAvgSpeed": 19.58173287299585,
+          "maxAcceleration": 0.21222924811217203
+        },
+        "7": {
+          "raw_rows_lane": 6815,
+          "candidate_main_rows": 3779,
+          "queued_pass": 2692,
+          "ttv_le_900_pass": 2419,
+          "ttv_ge_red_pass": 2419,
+          "rows_filtered": 2419,
+          "laneMaxSpeed": 23.95593284583909,
+          "laneAvgSpeed": 17.277703985946935,
+          "maxAcceleration": 0.18100183561583574
+        },
+        "22": {
+          "raw_rows_lane": 26237,
+          "candidate_main_rows": 23662,
+          "queued_pass": 17734,
+          "ttv_le_900_pass": 5002,
+          "ttv_ge_red_pass": 3113,
+          "rows_filtered": 3113,
+          "laneMaxSpeed": 14.476358163159414,
+          "laneAvgSpeed": 3.325866981655635,
+          "maxAcceleration": 0.2392981404146867
+        },
+        "23": {
+          "raw_rows_lane": 26064,
+          "candidate_main_rows": 23206,
+          "queued_pass": 16573,
+          "ttv_le_900_pass": 6092,
+          "ttv_ge_red_pass": 2745,
+          "rows_filtered": 2745,
+          "laneMaxSpeed": 15.551558455046017,
+          "laneAvgSpeed": 8.558643330405351,
+          "maxAcceleration": 0.22849011400954586
+        },
+        "24": {
+          "raw_rows_lane": 14591,
+          "candidate_main_rows": 13335,
+          "queued_pass": 8967,
+          "ttv_le_900_pass": 2264,
+          "ttv_ge_red_pass": 2006,
+          "rows_filtered": 2006,
+          "laneMaxSpeed": 11.623898811368488,
+          "laneAvgSpeed": 1.4216291078234586,
+          "maxAcceleration": 0.29472191767701206
+        }
+      }
+    },
+    "A05": {
+      "site": "A05",
+      "raw_rows_all_lanes": 356632,
+      "per_lane": {
+        "5": {
+          "raw_rows_lane": 6807,
+          "candidate_main_rows": 5954,
+          "queued_pass": 1708,
+          "ttv_le_900_pass": 1449,
+          "ttv_ge_red_pass": 1449,
+          "rows_filtered": 1449,
+          "laneMaxSpeed": 19.052352034469187,
+          "laneAvgSpeed": 1.3840239015957345,
+          "maxAcceleration": 0.25224398354235567
+        },
+        "6": {
+          "raw_rows_lane": 12051,
+          "candidate_main_rows": 9869,
+          "queued_pass": 5708,
+          "ttv_le_900_pass": 2243,
+          "ttv_ge_red_pass": 2243,
+          "rows_filtered": 2243,
+          "laneMaxSpeed": 23.977873054492903,
+          "laneAvgSpeed": 19.508844307067818,
+          "maxAcceleration": 0.20978999994728076
+        },
+        "7": {
+          "raw_rows_lane": 9349,
+          "candidate_main_rows": 7775,
+          "queued_pass": 3106,
+          "ttv_le_900_pass": 2288,
+          "ttv_ge_red_pass": 2288,
+          "rows_filtered": 2288,
+          "laneMaxSpeed": 24.921303137934117,
+          "laneAvgSpeed": 18.196018276562356,
+          "maxAcceleration": 0.19661534737801756
+        },
+        "22": {
+          "raw_rows_lane": 23143,
+          "candidate_main_rows": 19402,
+          "queued_pass": 13625,
+          "ttv_le_900_pass": 6413,
+          "ttv_ge_red_pass": 2001,
+          "rows_filtered": 2001,
+          "laneMaxSpeed": 16.927474377961904,
+          "laneAvgSpeed": 11.290353432702457,
+          "maxAcceleration": 0.41965344865871046
+        },
+        "23": {
+          "raw_rows_lane": 26257,
+          "candidate_main_rows": 22122,
+          "queued_pass": 17133,
+          "ttv_le_900_pass": 7587,
+          "ttv_ge_red_pass": 3161,
+          "rows_filtered": 3161,
+          "laneMaxSpeed": 15.537831273644152,
+          "laneAvgSpeed": 12.24269084259052,
+          "maxAcceleration": 0.31895905106436184
+        },
+        "24": {
+          "raw_rows_lane": 16760,
+          "candidate_main_rows": 14196,
+          "queued_pass": 10087,
+          "ttv_le_900_pass": 5207,
+          "ttv_ge_red_pass": 2563,
+          "rows_filtered": 2563,
+          "laneMaxSpeed": 13.728236679080236,
+          "laneAvgSpeed": 10.067944663551984,
+          "maxAcceleration": 0.33054437321559327
+        }
+      }
+    },
+    "A07": {
+      "site": "A07",
+      "raw_rows_all_lanes": 385293,
+      "per_lane": {
+        "5": {
+          "raw_rows_lane": 6160,
+          "candidate_main_rows": 4789,
+          "queued_pass": 2804,
+          "ttv_le_900_pass": 1670,
+          "ttv_ge_red_pass": 1670,
+          "rows_filtered": 1670,
+          "laneMaxSpeed": 25.201375295736984,
+          "laneAvgSpeed": 18.83542918880447,
+          "maxAcceleration": 0.20959526256569827
+        },
+        "6": {
+          "raw_rows_lane": 6633,
+          "candidate_main_rows": 5350,
+          "queued_pass": 1801,
+          "ttv_le_900_pass": 1360,
+          "ttv_ge_red_pass": 1360,
+          "rows_filtered": 1360,
+          "laneMaxSpeed": 27.626503211413848,
+          "laneAvgSpeed": 21.057263907332285,
+          "maxAcceleration": 0.17932350036317135
+        },
+        "7": {
+          "raw_rows_lane": 9722,
+          "candidate_main_rows": 7482,
+          "queued_pass": 2570,
+          "ttv_le_900_pass": 1406,
+          "ttv_ge_red_pass": 1321,
+          "rows_filtered": 1321,
+          "laneMaxSpeed": 24.65927357337728,
+          "laneAvgSpeed": 19.711068575290987,
+          "maxAcceleration": 0.1800105480262948
+        },
+        "22": {
+          "raw_rows_lane": 25178,
+          "candidate_main_rows": 21508,
+          "queued_pass": 16939,
+          "ttv_le_900_pass": 6762,
+          "ttv_ge_red_pass": 3158,
+          "rows_filtered": 3158,
+          "laneMaxSpeed": 17.946999711970655,
+          "laneAvgSpeed": 13.68459782304151,
+          "maxAcceleration": 0.2518449461762859
+        },
+        "23": {
+          "raw_rows_lane": 24173,
+          "candidate_main_rows": 20947,
+          "queued_pass": 16380,
+          "ttv_le_900_pass": 6985,
+          "ttv_ge_red_pass": 2480,
+          "rows_filtered": 2480,
+          "laneMaxSpeed": 18.288664703162404,
+          "laneAvgSpeed": 12.882211349354268,
+          "maxAcceleration": 0.24237460062925537
+        },
+        "24": {
+          "raw_rows_lane": 25468,
+          "candidate_main_rows": 22537,
+          "queued_pass": 17785,
+          "ttv_le_900_pass": 6954,
+          "ttv_ge_red_pass": 3350,
+          "rows_filtered": 3350,
+          "laneMaxSpeed": 17.50158507934021,
+          "laneAvgSpeed": 10.263125284522523,
+          "maxAcceleration": 0.3193084017931558
+        }
+      }
+    },
+    "A08": {
+      "site": "A08",
+      "raw_rows_all_lanes": 372090,
+      "per_lane": {
+        "5": {
+          "raw_rows_lane": 10192,
+          "candidate_main_rows": 8168,
+          "queued_pass": 4415,
+          "ttv_le_900_pass": 1701,
+          "ttv_ge_red_pass": 1701,
+          "rows_filtered": 1701,
+          "laneMaxSpeed": 20.785433337890378,
+          "laneAvgSpeed": 16.06276254541462,
+          "maxAcceleration": 0.22776471184669697
+        },
+        "6": {
+          "raw_rows_lane": 8237,
+          "candidate_main_rows": 5551,
+          "queued_pass": 976,
+          "ttv_le_900_pass": 976,
+          "ttv_ge_red_pass": 976,
+          "rows_filtered": 976,
+          "laneMaxSpeed": 25.051777107723908,
+          "laneAvgSpeed": 20.67842418346551,
+          "maxAcceleration": 0.17982000005000823
+        },
+        "7": {
+          "raw_rows_lane": 13500,
+          "candidate_main_rows": 10805,
+          "queued_pass": 5798,
+          "ttv_le_900_pass": 2468,
+          "ttv_ge_red_pass": 2468,
+          "rows_filtered": 2468,
+          "laneMaxSpeed": 21.73555147025432,
+          "laneAvgSpeed": 11.066671398723193,
+          "maxAcceleration": 0.21056444648227934
+        },
+        "22": {
+          "raw_rows_lane": 22003,
+          "candidate_main_rows": 15963,
+          "queued_pass": 11971,
+          "ttv_le_900_pass": 5238,
+          "ttv_ge_red_pass": 5177,
+          "rows_filtered": 5177,
+          "laneMaxSpeed": 16.948492879112855,
+          "laneAvgSpeed": 11.682033718597546,
+          "maxAcceleration": 0.27074543620183816
+        },
+        "23": {
+          "raw_rows_lane": 25419,
+          "candidate_main_rows": 18858,
+          "queued_pass": 14039,
+          "ttv_le_900_pass": 5522,
+          "ttv_ge_red_pass": 5522,
+          "rows_filtered": 5522,
+          "laneMaxSpeed": 16.485639182995097,
+          "laneAvgSpeed": 11.876981005118292,
+          "maxAcceleration": 0.23437228832737614
+        },
+        "24": {
+          "raw_rows_lane": 27305,
+          "candidate_main_rows": 20995,
+          "queued_pass": 15832,
+          "ttv_le_900_pass": 5991,
+          "ttv_ge_red_pass": 5913,
+          "rows_filtered": 5913,
+          "laneMaxSpeed": 14.363349619742646,
+          "laneAvgSpeed": 9.909239126886263,
+          "maxAcceleration": 0.2707541063905806
+        }
+      }
+    },
+    "A09": {
+      "site": "A09",
+      "raw_rows_all_lanes": 300304,
+      "per_lane": {
+        "5": {
+          "raw_rows_lane": 563,
+          "candidate_main_rows": 256,
+          "queued_pass": 3,
+          "ttv_le_900_pass": 3,
+          "ttv_ge_red_pass": 0,
+          "rows_filtered": 0,
+          "laneMaxSpeed": 22.864658454396135,
+          "laneAvgSpeed": 17.9352510854495,
+          "maxAcceleration": 0.15026377136134883
+        },
+        "6": {
+          "raw_rows_lane": 5342,
+          "candidate_main_rows": 4507,
+          "queued_pass": 371,
+          "ttv_le_900_pass": 371,
+          "ttv_ge_red_pass": 0,
+          "rows_filtered": 0,
+          "laneMaxSpeed": 23.328796975081925,
+          "laneAvgSpeed": 18.84496568723898,
+          "maxAcceleration": 0.17982000059797892
+        },
+        "7": {
+          "raw_rows_lane": 3676,
+          "candidate_main_rows": 3341,
+          "queued_pass": 26,
+          "ttv_le_900_pass": 0,
+          "ttv_ge_red_pass": 0,
+          "rows_filtered": 0,
+          "laneMaxSpeed": 23.12294168923657,
+          "laneAvgSpeed": 20.499663389042315,
+          "maxAcceleration": 0.1580265235683619
+        },
+        "22": {
+          "raw_rows_lane": 35108,
+          "candidate_main_rows": 30021,
+          "queued_pass": 23900,
+          "ttv_le_900_pass": 6153,
+          "ttv_ge_red_pass": 6153,
+          "rows_filtered": 6153,
+          "laneMaxSpeed": 17.205067556712258,
+          "laneAvgSpeed": 11.147738308228613,
+          "maxAcceleration": 0.2715628761010239
+        },
+        "23": {
+          "raw_rows_lane": 34213,
+          "candidate_main_rows": 29311,
+          "queued_pass": 22970,
+          "ttv_le_900_pass": 5396,
+          "ttv_ge_red_pass": 5396,
+          "rows_filtered": 5396,
+          "laneMaxSpeed": 15.485007507547996,
+          "laneAvgSpeed": 10.830012473571193,
+          "maxAcceleration": 0.24593934454670596
+        },
+        "24": {
+          "raw_rows_lane": 33337,
+          "candidate_main_rows": 28761,
+          "queued_pass": 22508,
+          "ttv_le_900_pass": 5462,
+          "ttv_ge_red_pass": 5462,
+          "rows_filtered": 5462,
+          "laneMaxSpeed": 13.391114384115832,
+          "laneAvgSpeed": 9.59276913254866,
+          "maxAcceleration": 0.2366707010851259
+        }
+      }
+    },
+    "A10": {
+      "site": "A10",
+      "raw_rows_all_lanes": 308278,
+      "per_lane": {
+        "5": {
+          "raw_rows_lane": 7610,
+          "candidate_main_rows": 6572,
+          "queued_pass": 3855,
+          "ttv_le_900_pass": 1383,
+          "ttv_ge_red_pass": 1383,
+          "rows_filtered": 1383,
+          "laneMaxSpeed": 22.615246304176623,
+          "laneAvgSpeed": 18.161393582128078,
+          "maxAcceleration": 0.1947927425354674
+        },
+        "6": {
+          "raw_rows_lane": 5798,
+          "candidate_main_rows": 4477,
+          "queued_pass": 1244,
+          "ttv_le_900_pass": 793,
+          "ttv_ge_red_pass": 793,
+          "rows_filtered": 793,
+          "laneMaxSpeed": 24.21251124473783,
+          "laneAvgSpeed": 18.506518292624538,
+          "maxAcceleration": 0.21561762847013027
+        },
+        "7": {
+          "raw_rows_lane": 10152,
+          "candidate_main_rows": 8386,
+          "queued_pass": 3532,
+          "ttv_le_900_pass": 1674,
+          "ttv_ge_red_pass": 773,
+          "rows_filtered": 773,
+          "laneMaxSpeed": 23.536020757549103,
+          "laneAvgSpeed": 18.32769390599961,
+          "maxAcceleration": 0.17813886230642353
+        },
+        "22": {
+          "raw_rows_lane": 24513,
+          "candidate_main_rows": 22067,
+          "queued_pass": 16649,
+          "ttv_le_900_pass": 6317,
+          "ttv_ge_red_pass": 2713,
+          "rows_filtered": 2713,
+          "laneMaxSpeed": 15.505381962503748,
+          "laneAvgSpeed": 8.973966638279421,
+          "maxAcceleration": 0.29338776693520596
+        },
+        "23": {
+          "raw_rows_lane": 23327,
+          "candidate_main_rows": 20438,
+          "queued_pass": 15743,
+          "ttv_le_900_pass": 6306,
+          "ttv_ge_red_pass": 2702,
+          "rows_filtered": 2702,
+          "laneMaxSpeed": 14.956030584984658,
+          "laneAvgSpeed": 11.705194648181863,
+          "maxAcceleration": 0.3843432584023379
+        },
+        "24": {
+          "raw_rows_lane": 20778,
+          "candidate_main_rows": 16734,
+          "queued_pass": 11783,
+          "ttv_le_900_pass": 5065,
+          "ttv_ge_red_pass": 2362,
+          "rows_filtered": 2362,
+          "laneMaxSpeed": 14.179342300064544,
+          "laneAvgSpeed": 11.175265970258009,
+          "maxAcceleration": 0.27184966752058537
+        }
+      }
+    },
+    "A11": {
+      "site": "A11",
+      "raw_rows_all_lanes": 331111,
+      "per_lane": {
+        "5": {
+          "raw_rows_lane": 5568,
+          "candidate_main_rows": 4335,
+          "queued_pass": 1043,
+          "ttv_le_900_pass": 794,
+          "ttv_ge_red_pass": 794,
+          "rows_filtered": 794,
+          "laneMaxSpeed": 22.36561173610896,
+          "laneAvgSpeed": 17.925118942383918,
+          "maxAcceleration": 0.2607494587896001
+        },
+        "6": {
+          "raw_rows_lane": 5609,
+          "candidate_main_rows": 3661,
+          "queued_pass": 50,
+          "ttv_le_900_pass": 50,
+          "ttv_ge_red_pass": 50,
+          "rows_filtered": 50,
+          "laneMaxSpeed": 25.00599036981408,
+          "laneAvgSpeed": 18.21718880966976,
+          "maxAcceleration": 0.26970803913503827
+        },
+        "7": {
+          "raw_rows_lane": 8925,
+          "candidate_main_rows": 6859,
+          "queued_pass": 1623,
+          "ttv_le_900_pass": 801,
+          "ttv_ge_red_pass": 801,
+          "rows_filtered": 801,
+          "laneMaxSpeed": 23.34245285816576,
+          "laneAvgSpeed": 14.419248039280127,
+          "maxAcceleration": 0.29673704984704047
+        },
+        "22": {
+          "raw_rows_lane": 21045,
+          "candidate_main_rows": 16328,
+          "queued_pass": 11716,
+          "ttv_le_900_pass": 4652,
+          "ttv_ge_red_pass": 4652,
+          "rows_filtered": 4652,
+          "laneMaxSpeed": 18.3364365161824,
+          "laneAvgSpeed": 11.123529814774965,
+          "maxAcceleration": 0.35943141311439986
+        },
+        "23": {
+          "raw_rows_lane": 23517,
+          "candidate_main_rows": 18753,
+          "queued_pass": 14028,
+          "ttv_le_900_pass": 5453,
+          "ttv_ge_red_pass": 5418,
+          "rows_filtered": 5418,
+          "laneMaxSpeed": 16.132474729245597,
+          "laneAvgSpeed": 9.800263345838495,
+          "maxAcceleration": 0.3670569420847998
+        },
+        "24": {
+          "raw_rows_lane": 18451,
+          "candidate_main_rows": 15262,
+          "queued_pass": 10538,
+          "ttv_le_900_pass": 3711,
+          "ttv_ge_red_pass": 3711,
+          "rows_filtered": 3711,
+          "laneMaxSpeed": 15.7729128642712,
+          "laneAvgSpeed": 9.153102680927926,
+          "maxAcceleration": 0.2921728414087994
+        }
+      }
+    },
+    "A12": {
+      "site": "A12",
+      "raw_rows_all_lanes": 189150,
+      "per_lane": {
+        "5": {
+          "raw_rows_lane": 1702,
+          "candidate_main_rows": 1299,
+          "queued_pass": 561,
+          "ttv_le_900_pass": 561,
+          "ttv_ge_red_pass": 561,
+          "rows_filtered": 561,
+          "laneMaxSpeed": 24.47983504514944,
+          "laneAvgSpeed": 11.202269470508325,
+          "maxAcceleration": 0.2279371798880021
+        },
+        "6": {
+          "raw_rows_lane": 4352,
+          "candidate_main_rows": 3605,
+          "queued_pass": 326,
+          "ttv_le_900_pass": 326,
+          "ttv_ge_red_pass": 326,
+          "rows_filtered": 326,
+          "laneMaxSpeed": 24.147228523165438,
+          "laneAvgSpeed": 20.48851055159392,
+          "maxAcceleration": 0.4492724319283201
+        },
+        "7": {
+          "raw_rows_lane": 9632,
+          "candidate_main_rows": 7907,
+          "queued_pass": 5029,
+          "ttv_le_900_pass": 2491,
+          "ttv_ge_red_pass": 2491,
+          "rows_filtered": 2491,
+          "laneMaxSpeed": 21.432906231749758,
+          "laneAvgSpeed": 13.384493915286654,
+          "maxAcceleration": 0.40030148631440055
+        },
+        "22": {
+          "raw_rows_lane": 11615,
+          "candidate_main_rows": 9447,
+          "queued_pass": 6273,
+          "ttv_le_900_pass": 2845,
+          "ttv_ge_red_pass": 2845,
+          "rows_filtered": 2845,
+          "laneMaxSpeed": 16.916903508792316,
+          "laneAvgSpeed": 12.476587480728261,
+          "maxAcceleration": 0.43169547448896023
+        },
+        "23": {
+          "raw_rows_lane": 14215,
+          "candidate_main_rows": 12002,
+          "queued_pass": 8878,
+          "ttv_le_900_pass": 2505,
+          "ttv_ge_red_pass": 2505,
+          "rows_filtered": 2505,
+          "laneMaxSpeed": 17.696771779156794,
+          "laneAvgSpeed": 9.735733389793067,
+          "maxAcceleration": 0.40867357727046405
+        },
+        "24": {
+          "raw_rows_lane": 14417,
+          "candidate_main_rows": 12183,
+          "queued_pass": 8840,
+          "ttv_le_900_pass": 2643,
+          "ttv_ge_red_pass": 2643,
+          "rows_filtered": 2643,
+          "laneMaxSpeed": 18.40282739084768,
+          "laneAvgSpeed": 9.285308955200245,
+          "maxAcceleration": 0.3744432422931192
+        }
+      }
+    }
+  },
+  "splits": {
+    "random": {
+      "train": {
+        "rows": 90406,
+        "sites": [
+          "A01",
+          "A02",
+          "A03",
+          "A05",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12"
+        ],
+        "n_sites": 10,
+        "n_trajectories": 245,
+        "n_cycle_groups": 74,
+        "n_lanes": 6
+      },
+      "val": {
+        "rows": 30135,
+        "sites": [
+          "A01",
+          "A02",
+          "A03",
+          "A05",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12"
+        ],
+        "n_sites": 10,
+        "n_trajectories": 245,
+        "n_cycle_groups": 74,
+        "n_lanes": 6
+      },
+      "test": {
+        "rows": 30136,
+        "sites": [
+          "A01",
+          "A02",
+          "A03",
+          "A05",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12"
+        ],
+        "n_sites": 10,
+        "n_trajectories": 244,
+        "n_cycle_groups": 74,
+        "n_lanes": 6
+      }
+    },
+    "trajectory": {
+      "train": {
+        "rows": 92664,
+        "sites": [
+          "A01",
+          "A02",
+          "A03",
+          "A05",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12"
+        ],
+        "n_sites": 10,
+        "n_trajectories": 147,
+        "n_cycle_groups": 65,
+        "n_lanes": 6
+      },
+      "val": {
+        "rows": 29094,
+        "sites": [
+          "A01",
+          "A02",
+          "A03",
+          "A05",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12"
+        ],
+        "n_sites": 10,
+        "n_trajectories": 49,
+        "n_cycle_groups": 37,
+        "n_lanes": 6
+      },
+      "test": {
+        "rows": 28919,
+        "sites": [
+          "A01",
+          "A02",
+          "A03",
+          "A05",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12"
+        ],
+        "n_sites": 10,
+        "n_trajectories": 49,
+        "n_cycle_groups": 32,
+        "n_lanes": 6
+      }
+    },
+    "cycle": {
+      "train": {
+        "rows": 92984,
+        "sites": [
+          "A01",
+          "A02",
+          "A03",
+          "A05",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12"
+        ],
+        "n_sites": 10,
+        "n_trajectories": 151,
+        "n_cycle_groups": 44,
+        "n_lanes": 6
+      },
+      "val": {
+        "rows": 28795,
+        "sites": [
+          "A01",
+          "A02",
+          "A07",
+          "A08",
+          "A09",
+          "A11",
+          "A12"
+        ],
+        "n_sites": 7,
+        "n_trajectories": 47,
+        "n_cycle_groups": 15,
+        "n_lanes": 6
+      },
+      "test": {
+        "rows": 28898,
+        "sites": [
+          "A01",
+          "A02",
+          "A03",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11"
+        ],
+        "n_sites": 8,
+        "n_trajectories": 47,
+        "n_cycle_groups": 15,
+        "n_lanes": 6
+      }
+    },
+    "intersection": {
+      "train": {
+        "rows": 90466,
+        "sites": [
+          "A01",
+          "A02",
+          "A05",
+          "A08",
+          "A10",
+          "A12"
+        ],
+        "n_sites": 6,
+        "n_trajectories": 149,
+        "n_cycle_groups": 47,
+        "n_lanes": 6
+      },
+      "val": {
+        "rows": 29861,
+        "sites": [
+          "A03",
+          "A11"
+        ],
+        "n_sites": 2,
+        "n_trajectories": 50,
+        "n_cycle_groups": 15,
+        "n_lanes": 6
+      },
+      "test": {
+        "rows": 30350,
+        "sites": [
+          "A07",
+          "A09"
+        ],
+        "n_sites": 2,
+        "n_trajectories": 46,
+        "n_cycle_groups": 12,
+        "n_lanes": 6
+      }
+    }
+  },
+  "trajectory_group_info": {
+    "n_groups": 245,
+    "n_train_groups": 147,
+    "n_val_groups": 49,
+    "n_test_groups": 49
+  },
+  "cycle_group_info": {
+    "n_groups": 74,
+    "n_train_groups": 44,
+    "n_val_groups": 15,
+    "n_test_groups": 15
+  },
+  "intersection_split_sites": {
+    "train": [
+      "A01",
+      "A02",
+      "A05",
+      "A08",
+      "A10",
+      "A12"
+    ],
+    "val": [
+      "A03",
+      "A11"
+    ],
+    "test": [
+      "A07",
+      "A09"
+    ]
+  },
+  "a01_alignment_check": {
+    "new_rows": 15217,
+    "existing_rows": 15217,
+    "new_by_lane": {
+      "5": 1316,
+      "6": 2608,
+      "7": 3149,
+      "22": 2462,
+      "23": 3291,
+      "24": 2391
+    },
+    "existing_by_lane": {
+      "5": 1316,
+      "6": 2608,
+      "7": 3149,
+      "22": 2462,
+      "23": 3291,
+      "24": 2391
+    }
+  },
+  "outputs": {
+    "random/train": 90406,
+    "random/val": 30135,
+    "random/test": 30136,
+    "trajectory/train": 92664,
+    "trajectory/val": 29094,
+    "trajectory/test": 28919,
+    "cycle/train": 92984,
+    "cycle/val": 28795,
+    "cycle/test": 28898,
+    "intersection/train": 90466,
+    "intersection/val": 29861,
+    "intersection/test": 30350
+  },
+  "elapsed_s": 178.5
+}

@@ -1,0 +1,50 @@
+{
+  "run": 6,
+  "label": "fvdm_straight",
+  "model": "FVDM",
+  "dataset": "trainsamples_straight_all_revphase_filtered.csv",
+  "config": {
+    "csv_path": "datasets/trainsamples_straight_all_revphase_filtered.csv",
+    "epochs": 2000,
+    "patience": 50,
+    "batch_size": 1300,
+    "lr": 0.0001,
+    "unit": 128,
+    "layNum": 32,
+    "dt": 0.1,
+    "model": 0,
+    "trainvalmode": 0,
+    "fixdata": 0,
+    "nC": 0,
+    "goffset": 1
+  },
+  "rows_before_filter": 15217,
+  "rows_after_filter": 15217,
+  "n_train": 9130,
+  "n_val": 3043,
+  "n_test": 3044,
+  "test": {
+    "rmse": 4.2721,
+    "mae": 3.0252,
+    "mse": 18.2512
+  },
+  "val": {
+    "mae": 2.9915
+  },
+  "best_epoch": 19,
+  "best_val_mae": 2.9915,
+  "early_stopped": true,
+  "patience": 50,
+  "stopped_epoch": 70,
+  "start_time": "2026-12-27 19:05:01",
+  "end_time": "2026-12-27 20:21:29",
+  "duration_seconds": 4588.0,
+  "duration_hms": "1h16m28s",
+  "actual_epochs": 70,
+  "seconds_per_epoch": 65.54,
+  "estimated_full_seconds": 131080.0,
+  "final_model_file": "fvdm_model0_20261227_190501_M0_T0_B1300_F0_bestfinal_19_mae_2.99.keras",
+  "completed": true,
+  "log_file": "2+运行结果_RUN\\run_06\\logs\\full_fvdm_straight_stdout.log",
+  "model_file": "2+运行结果_RUN\\run_06\\models\\fvdm_model0_20261227_190501_M0_T0_B1300_F0_bestfinal_19_mae_2.99.keras"
+}

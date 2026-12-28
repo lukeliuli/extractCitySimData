@@ -1,7 +1,7 @@
 {
   "run": 2,
-  "label": "resnetMlp_straight",
-  "model": "ResNet-MLP",
+  "label": "idm_straight_dt05",
+  "model": "IDM",
   "dataset": "trainsamples_straight_all_revphase_filtered.csv",
   "config": {
     "csv_path": "datasets/trainsamples_straight_all_revphase_filtered.csv",
@@ -11,46 +11,40 @@
     "lr": 0.0001,
     "unit": 128,
     "layNum": 32,
-    "dt": 0.1,
-    "model": 1,
+    "dt": 0.5,
+    "model": 0,
     "trainvalmode": 0,
     "fixdata": 0,
     "nC": 0,
     "goffset": 1
   },
-  "rows_before_filter": 15386,
-  "rows_after_filter": 15386,
-  "n_train": 9231,
-  "n_val": 3077,
-  "n_test": 3078,
+  "rows_before_filter": 15217,
+  "rows_after_filter": 15217,
+  "n_train": 9130,
+  "n_val": 3043,
+  "n_test": 3044,
   "test": {
-    "mae": 0.346,
-    "mse": 0.2026,
-    "rmse": 0.45
-  },
-  "train": {
-    "mae": 0.3404,
-    "mse": 0.2016,
-    "rmse": 0.4489
+    "rmse": 18.0469,
+    "mae": 4.3948,
+    "mse": 325.6895
   },
   "val": {
-    "mae": 0.3324,
-    "mse": 0.1942,
-    "rmse": 0.4437
+    "mae": 4.4415
   },
-  "best_epoch": 1152,
+  "best_epoch": 85,
+  "best_val_mae": 4.4415,
   "early_stopped": true,
-  "stopped_epoch": 1252,
-  "best_val_mae": 0.3324,
-  "start_time": "2026-12-26 16:46:01",
-  "end_time": "2026-12-26 17:22:40",
-  "duration_seconds": 2199.0,
-  "duration_hms": "36m39s",
-  "actual_epochs": 1252,
-  "seconds_per_epoch": 1.76,
-  "estimated_full_seconds": 3520.0,
-  "final_model_file": "model1_reg_20261226_164601_2000_0_1300_0_mae_0.33.keras",
+  "patience": 100,
+  "stopped_epoch": 187,
+  "start_time": "2026-12-27 22:37:06",
+  "end_time": "2026-12-27 23:25:10",
+  "duration_seconds": 2884.0,
+  "duration_hms": "48m04s",
+  "actual_epochs": 187,
+  "seconds_per_epoch": 15.42,
+  "estimated_full_seconds": 30840.0,
+  "final_model_file": "idm_model0_20261227_223706_M0_T0_B1300_F0_bestfinal_85_mae_4.4415.keras",
   "completed": true,
-  "log_file": "2+运行结果_RUN\\run_02\\logs\\full_mlp_straight_stdout.log",
-  "model_file": "2+运行结果_RUN\\run_02\\models\\model1_reg_20261226_164601_2000_0_1300_0_mae_0.33.keras"
+  "log_file": "2+运行结果_RUN\\run_02\\logs\\dt05_idm_straight_stdout.log",
+  "model_file": "2+运行结果_RUN\\run_02\\models\\idm_model0_20261227_223706_M0_T0_B1300_F0_bestfinal_85_mae_4.4415.keras"
 }

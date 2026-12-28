@@ -54,78 +54,14 @@ from modelsLostReg import (
 LANE_POS_MAP = {5: 53.05, 6: 53.13, 7: 53.30,
                 22: 50.15, 23: 50.10, 24: 50.44}
 
-# IDM参数边界
+# FVDM参数边界（唯一激活）：v0, alpha, lam, length(固定4m), v_scale, rtime
 BASE_BOUND_VEHICLE = [
-    (30/3.6, 75/3.6),  # v0
-    (0.1, 2.0),        # T
-    (0.2, 1.0),        # s0
-    (1.0, 6.0),        # a
-    (1.0, 9.0),        # b
-    (0.01, 1.0)        # rtime
-]
-
-# FVDM参数边界,v0, alpha, lam, length, tanhP1, rtime
-BASE_BOUND_VEHICLE = [
-    (22, 36),          # v0
-    (0.1, 1.0),        # alpha
-    (0.5, 5.0),        # lam
-    (1.0, 6.0),        # length
-    (1.0, 9.0),        # tanhP1
-    (0.01, 1.0)        # rtime
-]
-# w99参数边界
-"""
-| 参数 | 含义 | 原始文献/默认值范围 | 你的代码设置 | 问题所在 |
-| :--- | :--- | :--- | :--- | :--- |
-| CC0 | 停车间距 (Standstill Distance) | 1.0 ~ 2.0 m | (0.5, 2.5) | 基本合理 |
-| CC1 | 车头时距 (Headway Time) | 0.5 ~ 2.0 s | (0.5, 2.5) | 基本合理 |
-| CC2 | 跟车变量 (Following Variation) | 0.1 ~ 0.6 m/s² | (0.3, 1.5) | 上限偏高 |
-| CC3 | 
-| CC4 | 负的相对速度阈值 (Neg. "Following" Threshold) | -0.35 ~ 0.0 m/s | (0.5, 1.5) | 完全错误 |
-| CC5 | 正的相对速度阈值 (Pos. "Following" Threshold) | 0.0 ~ 0.35 m/s | (1.6, 3.0) | 完全错误 |
-| CC6 | 速度依赖性 (Speed Dependency) | 10.0 ~ 20.0 | (0.0, 0.5) | 量级错误 |
-| CC7 | 加速度波动 (Oscillation Acceleration) | 0.1 ~ 0.5 m/s² | (0.5, 2.0) | 偏高 |
-| CC8 | 启动加速度 (Standstill Acceleration) | 1.0 ~ 3.0 m/s² | (1.5, 3.0) | 基本合理 |
-| CC9 | 高速加速度 (Acceleration at 80 km/h) | 0.5 ~ 1.5 m/s² | (0.8, 1.8) | 基本合理 |
-"""
-# FVDM参数边界（激活）：v0, alpha, lam, length, tanhP1, rtime
-BASE_BOUND_VEHICLE = [
-    (22, 36),          # v0 期望速度 [m/s]
-    (0.1, 1.0),        # alpha 灵敏度系数
-    (0.5, 5.0),        # lam 相对速度灵敏度
-    (1.0, 6.0),        # length 车长 [m]
-    (1.0, 9.0),        # tanhP1 期望速度曲线参数
-    (0.01, 1.0)        # rtime 反应时间 [s]
-]
-
-'''
-#2026-08-25 16:00:50 [INFO] - Validation Results - RMSE: 1.4807, MAE: 1.1386, MSE: 2.1931
-BASE_BOUND_VEHICLE = [
-    (1.0, 2.0),   # 0: CC0 (停车间距) [m]
-    (0.5, 2.0),   # 1: CC1 (车头时距) [s]
-    (0.1, 20),   # 2: CC2  SDX=ABX+CC2,安全距离附加值
-    (0.5, 9.0),   # 3: CC3  following状态下的D值,对应的速度差的权重
-    (-3.0, 0.0001), # 4: CC4 (负的相对速度阈值) [m/s]CLDV 为负
-    (0.0001, 3.0),  # 5: CC5 (正的相对速度阈值) [m/s] OPDV，为正
-    (1.0,9.0), # 6: CC6   following状态下的D值,对应的速度差的权重
-    (2.0, 5.0),   # 7: CC7 (加速度波动) [m/s²]
-    (1.0, 3.0),   # 8: CC8 (启动加速度) [m/s²]
-    (0.5, 1.5)    # 9: CC9 (高速加速度) [m/s²]
-]
-'''
-#2026-08-25 16:09:05 [INFO] - Batch 1/1 | Loss: 10.6058 | Time: 264.72s | Remain: 0
-#2026-08-25 16:09:05 [INFO] - Epoch 1 Average Loss: 10.6058
-#2026-08-25 16:09:05 [INFO] - Trainning Results (Real Time) - MSE: 10.6058, RMSE: 3.2567, MAE: 2.5527
-#2026-08-25 16:09:05 [INFO] -===== 验证阶段开始 =====
-#2026-08-25 16:09:36 [INFO] - Validation Results - RMSE: 1.8879, MAE: 1.3736, MSE: 3.5463
-# FVDM参数边界（最终激活）：v0, alpha, lam, length, tanhP1, rtime
-BASE_BOUND_VEHICLE = [
-    (22, 36),          # v0 期望速度 [m/s]
-    (0.1, 1.0),        # alpha 灵敏度系数
-    (0.5, 5.0),        # lam 相对速度灵敏度
-    (1.0, 6.0),        # length 车长 [m]
-    (1.0, 9.0),        # tanhP1 期望速度曲线参数
-    (0.01, 1.0)        # rtime 反应时间 [s]
+    (8.0, 20.0),       # v0 期望速度 [m/s]，与城市道路自由流速度范围一致
+    (0.1, 1.0),        # alpha 灵敏度系数 [1/s]
+    (0.5, 5.0),        # lam 相对速度灵敏度 [1/s]
+    (4.0, 4.0),        # length 车长固定 4m [m]
+    (8.0, 25.0),       # v_scale 期望速度曲线尺度 L [m]
+    (0.01, 1.0)        # rtime 反应时间占位 [s]
 ]
 # 保存目录常量
 DIR_TMP_MODEL = "./tmpModes"
@@ -133,7 +69,7 @@ DIR_EVAL_MODEL0 = "./evaluation_results_model0"
 DIR_EVAL_MODEL1 = "./evaluation_results_model1"
 
 # 仿真相关常量
-DEFAULT_DT = 0.1
+DEFAULT_DT = 0.5  # 与 IDM 统一，当前 dt=0.5 实验
 DEFAULT_N_CLUSTERS = 100
 MIN_GAP = 0.5  # 车辆最小间距
 OFFSET_DISTANCE = 8.0  # 补全车辆位置偏移量
@@ -299,7 +235,7 @@ def compute_param_stats(arr, name, bin_num=50):
 def report_val_params_stats(real_params, scene_offset, tag=""):
     """统计 CC0-CC9（聚合 all_types + 按车型 type_0..N-1）及全局 2 个偏移，
     输出表格并导出盒状图长表 CSV"""
-    param_names = ["v0", "alpha", "lam", "length", "tanhP1", "rtime"]
+    param_names = ["v0", "alpha", "lam", "length", "v_scale", "rtime"]
     num_types = real_params.shape[1]
     rows, long_records = [], []
 
@@ -322,8 +258,8 @@ def report_val_params_stats(real_params, scene_offset, tag=""):
 
     # 3) 全局两个偏移
     if scene_offset is not None:
-        red_time = (scene_offset[:, 0] * 2.0 - 1.0) * 2.0   # redlighttime_offset
-        red_pos  = scene_offset[:, 3] * 2.0                  # redlightpos_offset
+        red_time = (scene_offset[:, 0] * 2.0 - 1.0) * 2.0   # redlighttime_offset [-2,2]s
+        red_pos  = (scene_offset[:, 3] * 2.0 - 1.0) * 2.0   # redlightpos_offset [-2,2]m（中心对称）
         _add_stats(red_time, "redlight_time_offset", "global")
         _add_stats(red_pos,  "redlight_pos_offset",  "global")
 
@@ -788,6 +724,15 @@ def train_model_mlp_cf(X_train, y_train, raw_train, train_dataset, val_dataset, 
     best_weights = None
 
     total_batches = tf.data.experimental.cardinality(train_dataset).numpy()
+    train_start_ts = time.time()
+    model_tag = (
+        f"FVDM/model{args.model} | data={os.path.basename(str(args.csv_path))} | dt={dt} "
+        f"| batch={args.batch_size} | lr={args.lr} | patience={args.patience}"
+    )
+    logging.info(
+        f"[TRAIN-STAT] 开始训练 | 当前模型: {model_tag} "
+        f"| 开始时间: {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(train_start_ts))}"
+    )
     for epoch in range(args.epochs):
         logging.info(f"===== Epoch {epoch + 1}/{args.epochs} =====")
         epoch_loss_avg = tf.keras.metrics.Mean()
@@ -906,6 +851,30 @@ def train_model_mlp_cf(X_train, y_train, raw_train, train_dataset, val_dataset, 
                 )
                 break
 
+        # ---- 训练进度与预估结束时间统计 ----
+        elapsed_sec = time.time() - train_start_ts
+        done_epochs = epoch + 1
+        avg_epoch_sec = elapsed_sec / max(done_epochs, 1)
+        if best_epoch > 0:
+            expected_stop_epoch = min(args.epochs, best_epoch + args.patience)
+        else:
+            expected_stop_epoch = args.epochs
+        exp_remain_epochs = max(expected_stop_epoch - done_epochs, 0)
+        max_remain_epochs = max(args.epochs - done_epochs, 0)
+        exp_finish_at = time.strftime(
+            "%Y-%m-%d %H:%M:%S", time.localtime(time.time() + exp_remain_epochs * avg_epoch_sec)
+        )
+        max_finish_at = time.strftime(
+            "%Y-%m-%d %H:%M:%S", time.localtime(time.time() + max_remain_epochs * avg_epoch_sec)
+        )
+        logging.info(
+            f"[TRAIN-STAT] 当前模型: {model_tag} | Epoch {done_epochs}/{args.epochs} "
+            f"({done_epochs / args.epochs * 100:.1f}%) | 已耗时: {elapsed_sec / 60:.2f} min "
+            f"| 平均: {avg_epoch_sec:.2f} s/epoch | best_epoch={best_epoch}, best_val_MAE={best_val_mae:.4f} "
+            f"| 预计早停epoch={expected_stop_epoch}, 预计剩余: {exp_remain_epochs * avg_epoch_sec / 60:.1f} min "
+            f"-> 预计结束: {exp_finish_at} | 跑满{args.epochs}epoch -> {max_finish_at}"
+        )
+
     # 恢复最佳验证权重，并在独立测试集上评估
     if best_weights is not None:
         model.set_weights(best_weights)
@@ -931,6 +900,11 @@ def train_model_mlp_cf(X_train, y_train, raw_train, train_dataset, val_dataset, 
                 )
     model.save(save_path)
     logging.info(f"Model 0 saved to: {save_path}")
+    logging.info(
+        f"[TRAIN-STAT] 训练完成 | 当前模型: {model_tag} "
+        f"| 实际耗时: {(time.time() - train_start_ts) / 60:.2f} min "
+        f"| 结束时间: {time.strftime('%Y-%m-%d %H:%M:%S')}"
+    )
 
     return model
 
@@ -1806,7 +1780,7 @@ if __name__ == "__main__":
     parser.add_argument('--csv_path', type=str, default='trainsamples_lane_5_6_7.csv', 
                         help='训练数据CSV文件路径')
     parser.add_argument('--epochs', type=int, default=10, help='训练轮数')
-    parser.add_argument('--patience', type=int, default=100, help='早停耐心值（epoch）：验证MAE连续patience个epoch未改善即停止')
+    parser.add_argument('--patience', type=int, default=50, help='早停耐心值（epoch）：验证MAE连续patience个epoch未改善即停止')
     parser.add_argument('--batch_size', type=int, default=8, help='批处理大小')
     parser.add_argument('--lr', type=float, default=0.0001, help='学习率')
     parser.add_argument('--test_size', type=float, default=0.9, help='验证集比例')

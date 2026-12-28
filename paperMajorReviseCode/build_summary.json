@@ -1,6 +1,6 @@
 {
   "original_csv": "E:\\myCodes\\extractCitySimData\\trainsamples_lane_5_6_7.csv",
-  "state_csv": "E:\\myCodes\\CitySimDataEnhance\\l1_out\\lane_signal_state.csv",
+  "state_csv": "E:/myCodes/CitySimDataEnhance/l1_out/lane_signal_state_v4.csv",
   "raw_csv": "E:\\myCodes\\CitySimDataEnhance\\IntersectionA-01.csv",
   "original_rows": 20437,
   "original_cols": 51,
@@ -248,6 +248,7 @@
     }
   },
   "outputs": [
+    "_archive_v3phase",
     "dataset_diff_lanes.csv",
     "dataset_diff_queued.csv",
     "dataset_diff_rows.csv",

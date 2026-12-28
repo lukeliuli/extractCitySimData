@@ -10,23 +10,19 @@ def get_fvdm_params(scaled_params, vtypes):
     FVDM核心参数: v0(期望速度), alpha(灵敏度), lambda(相对速度灵敏度), length(车长)
     """
     # 注意：scaled_params 维度为 (batch, num_types, 6)
-    # 我们重新定义这6个参数的含义以适配FVDM:
-    # 0: v0 (期望速度)
-    # 1: alpha (加速度灵敏度系数)
-    # 2: lambda (前车相对速度灵敏度系数)
-    # 3: length (车长，通常固定，这里为了兼容保留索引)
-    # 4: rtime (反应时间，FVDM通常隐含在离散化中，这里保留占位)
-    # 5: 预留
+    # 0: v0 (期望速度) [m/s]
+    # 1: alpha (加速度灵敏度系数) [s^-1]
+    # 2: lambda (前车相对速度灵敏度系数) [s^-1]
+    # 3: length (车长，固定 4.0m，不再作为自由参数)
+    # 4: v_scale (期望速度曲线尺度 L) [m]
+    # 5: rtime (反应时间占位，当前动力学未使用)
     
     v0 = tf.gather(scaled_params[:, :, 0], vtypes, axis=1, batch_dims=1)
     alpha = tf.gather(scaled_params[:, :, 1], vtypes, axis=1, batch_dims=1) # 灵敏度
     lam = tf.gather(scaled_params[:, :, 2], vtypes, axis=1, batch_dims=1)   # 相对速度系数
-    length = tf.gather(scaled_params[:, :, 3], vtypes, axis=1, batch_dims=1) # 车长
-    tanhP1 = tf.gather(scaled_params[:, :, 4], vtypes, axis=1, batch_dims=1) # 预留参数，FVDM中可用于最大加速度限制
-    rtime = tf.gather(scaled_params[:, :, 5], vtypes, axis=1, batch_dims=1) # 反应时间
-    # FVDM通常需要一个期望速度函数 V(s)，这里简化为线性或直接使用 v0 作为上限
-    # 为了简化，我们假设 V(s) 的逻辑在加速度计算中体现，或者 v0 就是最大速度
-    # 这里返回 v0 作为最大速度参考
+    length = tf.fill(tf.shape(vtypes), 4.0)                                  # 固定车长4m
+    tanhP1 = tf.gather(scaled_params[:, :, 4], vtypes, axis=1, batch_dims=1) # V_des 尺度参数 L [m]
+    rtime = tf.gather(scaled_params[:, :, 5], vtypes, axis=1, batch_dims=1) # 反应时间占位
     return v0, alpha, lam, length, tanhP1, rtime
 
 # 核心仿真函数
@@ -69,7 +65,8 @@ def tf_fvdm_simulation(
     # 场景偏移量处理
     offsets = [scene_offset_full[:, i] for i in range(6)]
     offset_scales = [2.0, 8.0, 2.0, 2.0, 2.0, 2.0]
-    offset_shifts = [-1.0, 0.0, -1.0, 0.0, -1.0, -1.0]
+    # redlightpos_offset 也采用中心对称 [-2,2]m，避免只向正方向偏移
+    offset_shifts = [-1.0, 0.0, -1.0, -1.0, -1.0, -1.0]
     
     processed_offsets = []
     for offset, scale, shift in zip(offsets, offset_scales, offset_shifts):
@@ -97,8 +94,9 @@ def tf_fvdm_simulation(
     car_positions = tf.where(mask_invalid, rand_neg_pos, car_positions)
     init_vanished = mask_invalid
     
-    # 应用偏移量
+    # 应用偏移量（主车位置与车辆位置同步平移，避免匹配错车）
     car_positions += vehpos_offset[:, None]
+    main_pos = main_pos + vehpos_offset
     inter_pos += redlightpos_offset
     red_dur_sec += redlighttime_offset
     
@@ -140,11 +138,11 @@ def tf_fvdm_simulation(
         dv = tf.gather(dv_pad, inv_idx, batch_dims=1)
         
         # 3. FVDM 加速度计算
-        # 期望速度函数 V(gap): 简单的线性或双曲正切函数，这里用简单的线性截断
-        # 如果 gap < s_stopped, V=0; 否则 V 随 gap 增加趋向 v0
-        # 简化版 V_des = v0 * tanh(gap - s_stopped) 或者简单的线性映射
-        # 这里采用更平滑的 tanh 形式模拟驾驶员心理
-        v_des = v0 * tf.tanh(tf.math.softplus(gap - s_stopped) / tanhP1)
+        # 期望速度函数 V(gap): 净间距 <= s_stopped 时 V=0；随净空增大单调趋近 v0
+        # 采用指数饱和形式 V(gap)=v0*(1-exp(-max(gap-s_stopped,0)/L))，L为可学习正尺度
+        effective_gap = tf.maximum(gap - s_stopped, 0.0)
+        v_scale = tf.maximum(tanhP1, 1e-3)
+        v_des = v0 * (1.0 - tf.exp(-effective_gap / v_scale))
         
         # FVDM公式: a = alpha * (V_des - v) + lambda * dv
         acc_fvdm = alpha * (v_des - vel_in) + lam * dv
@@ -158,18 +156,19 @@ def tf_fvdm_simulation(
         acc = tf.where(red_hold, max_brake_acc, acc_fvdm)
         acc = tf.clip_by_value(acc, max_brake_acc, amax) # 加速度限幅 (最大加速度通常由alpha决定或单独参数)
 
-        # 5. 状态更新
-        mask_pos_valid = pos_in > 0.0
+        # 5. 状态更新（仅过滤原始无效槽位，避免 vehpos_offset 把有效车辆平移到负位置后被误冻结）
+        mask_pos_valid = tf.logical_not(init_vanished)
         vel_update = vel_in + acc * dt
         vel_new = tf.clip_by_value(vel_update, 0.0, 50.0)
         
-        # 无效车辆处理
+        # 原始无效槽位：速度置0，位置保持
         vel_new = tf.where(mask_pos_valid, vel_new, tf.zeros_like(vel_new))
         pos_new = tf.where(mask_pos_valid, pos_in + vel_new * dt, pos_in)
         
-        # 6. 消失判定
-        new_vanish = (pos_new > inter_pos[:, None] + 2.0) & ~vanished_in
-        step_sec = tf.cast(step, tf.float32) * dt
+        # 6. 消失判定（对齐目标口径：到达/越过停止线 inter_pos 即消失）
+        new_vanish = (pos_new >= inter_pos[:, None]) & ~vanished_in
+        # 本步更新后对应时间 (step+1)*dt，避免系统性少计一个 dt
+        step_sec = tf.cast(step + 1, tf.float32) * dt
         time_new = tf.where(new_vanish, step_sec, time_in)
         vanished_new = tf.logical_or(vanished_in, new_vanish)
         
@@ -196,6 +195,10 @@ def tf_fvdm_simulation(
     # ========== 9. 输出结果 ==========
     main_vanish_time = tf.gather(time_counter, main_idx[:, None], batch_dims=1)
     main_vanish_time = tf.squeeze(main_vanish_time, axis=1)
-    main_vanish_time += vanishtime_offset
+    main_vanished = tf.gather(vanished, main_idx[:, None], batch_dims=1)
+    main_vanished = tf.squeeze(main_vanished, axis=1)
+    # 120s内未消失时返回仿真上界，避免保持初始0造成异常小值
+    max_time = tf.cast(max_steps, tf.float32) * dt
+    main_vanish_time = tf.where(main_vanished, main_vanish_time + vanishtime_offset, max_time)
     
     return main_vanish_time

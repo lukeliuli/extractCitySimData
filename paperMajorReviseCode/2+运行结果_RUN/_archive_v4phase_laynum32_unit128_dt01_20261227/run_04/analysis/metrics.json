@@ -1,0 +1,50 @@
+{
+  "run": 4,
+  "label": "idm_straight",
+  "model": "IDM",
+  "dataset": "trainsamples_straight_all_revphase_filtered.csv",
+  "config": {
+    "csv_path": "datasets/trainsamples_straight_all_revphase_filtered.csv",
+    "epochs": 2000,
+    "patience": 50,
+    "batch_size": 1300,
+    "lr": 0.0001,
+    "unit": 128,
+    "layNum": 32,
+    "dt": 0.1,
+    "model": 0,
+    "trainvalmode": 0,
+    "fixdata": 0,
+    "nC": 0,
+    "goffset": 1
+  },
+  "rows_before_filter": 15217,
+  "rows_after_filter": 15217,
+  "n_train": 9130,
+  "n_val": 3043,
+  "n_test": 3044,
+  "test": {
+    "rmse": 2.2059,
+    "mae": 1.7617,
+    "mse": 4.8662
+  },
+  "val": {
+    "mae": 1.7654
+  },
+  "best_epoch": 19,
+  "best_val_mae": 1.7654,
+  "early_stopped": true,
+  "patience": 50,
+  "stopped_epoch": 70,
+  "start_time": "2026-12-27 17:36:05",
+  "end_time": "2026-12-27 18:56:13",
+  "duration_seconds": 4808.0,
+  "duration_hms": "1h20m08s",
+  "actual_epochs": 70,
+  "seconds_per_epoch": 68.69,
+  "estimated_full_seconds": 137380.0,
+  "final_model_file": "idm_model0_20261227_173604_M0_T0_B1300_F0_bestfinal_19_mae_1.7654.keras",
+  "completed": true,
+  "log_file": "2+运行结果_RUN\\run_04\\logs\\full_idm_straight_stdout.log",
+  "model_file": "2+运行结果_RUN\\run_04\\models\\idm_model0_20261227_173604_M0_T0_B1300_F0_bestfinal_19_mae_1.7654.keras"
+}

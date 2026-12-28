@@ -33,10 +33,10 @@ ENH = os.path.join(os.path.dirname(ROOT), 'CitySimDataEnhance')
 OUT_DIR = os.path.join(HERE, 'datasets')
 os.makedirs(OUT_DIR, exist_ok=True)
 
-ORIG_CSV = os.path.join(ROOT, 'trainsamples_lane_5_6_7.csv')
-RAW_CSV = os.path.join(ENH, 'IntersectionA-01.csv')
-STATE_CSV = os.path.join(ENH, 'l1_out', 'lane_signal_state.csv')
-GEO_CSV = os.path.join(ENH, 'output_lane_map', 'lanes_summary.csv')
+ORIG_CSV = os.environ.get('ORIG_CSV', os.path.join(ROOT, 'trainsamples_lane_5_6_7.csv'))
+RAW_CSV = os.environ.get('RAW_CSV', os.path.join(ENH, 'IntersectionA-01.csv'))
+STATE_CSV = os.environ.get('STATE_CSV', os.path.join(ENH, 'l1_out', 'lane_signal_state.csv'))
+GEO_CSV = os.environ.get('GEO_CSV', os.path.join(ENH, 'output_lane_map', 'lanes_summary.csv'))
 
 LANES_TURN = [3, 4, 20, 21]
 FPS = 30

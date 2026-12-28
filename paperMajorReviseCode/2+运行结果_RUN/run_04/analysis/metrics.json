@@ -1,7 +1,7 @@
 {
   "run": 4,
-  "label": "idm_straight",
-  "model": "IDM",
+  "label": "fvdm_straight_dt05",
+  "model": "FVDM",
   "dataset": "trainsamples_straight_all_revphase_filtered.csv",
   "config": {
     "csv_path": "datasets/trainsamples_straight_all_revphase_filtered.csv",
@@ -11,40 +11,40 @@
     "lr": 0.0001,
     "unit": 128,
     "layNum": 32,
-    "dt": 0.1,
+    "dt": 0.5,
     "model": 0,
     "trainvalmode": 0,
     "fixdata": 0,
     "nC": 0,
     "goffset": 1
   },
-  "rows_before_filter": 15386,
-  "rows_after_filter": 15386,
-  "n_train": 9231,
-  "n_val": 3077,
-  "n_test": 3078,
+  "rows_before_filter": 15217,
+  "rows_after_filter": 15217,
+  "n_train": 9130,
+  "n_val": 3043,
+  "n_test": 3044,
   "test": {
-    "rmse": 3.8447,
-    "mae": 1.9189,
-    "mse": 14.7817
+    "rmse": 4.4401,
+    "mae": 1.6755,
+    "mse": 19.7141
   },
   "val": {
-    "mae": 2.0121
+    "mae": 1.6233
   },
-  "best_epoch": 67,
-  "best_val_mae": 2.0121,
+  "best_epoch": 55,
+  "best_val_mae": 1.6233,
   "early_stopped": true,
   "patience": 100,
-  "stopped_epoch": 169,
-  "start_time": "2026-12-26 17:53:00",
-  "end_time": "2026-12-26 21:06:16",
-  "duration_seconds": 11596.0,
-  "duration_hms": "3h13m16s",
-  "actual_epochs": 169,
-  "seconds_per_epoch": 68.62,
-  "estimated_full_seconds": 137240.0,
-  "final_model_file": "idm_model0_20261226_175300_M0_T0_B1300_F0_bestfinal_67_mae_2.0121.keras",
+  "stopped_epoch": 157,
+  "start_time": "2026-12-27 23:35:47",
+  "end_time": "2026-12-28 00:14:06",
+  "duration_seconds": 2299.0,
+  "duration_hms": "38m19s",
+  "actual_epochs": 157,
+  "seconds_per_epoch": 14.64,
+  "estimated_full_seconds": 29280.0,
+  "final_model_file": "fvdm_model0_20261227_233547_M0_T0_B1300_F0_bestfinal_55_mae_1.62.keras",
   "completed": true,
-  "log_file": "2+运行结果_RUN\\run_04\\logs\\full_idm_straight_stdout.log",
-  "model_file": "2+运行结果_RUN\\run_04\\models\\idm_model0_20261226_175300_M0_T0_B1300_F0_bestfinal_67_mae_2.0121.keras"
+  "log_file": "2+运行结果_RUN\\run_04\\logs\\dt05_fvdm_straight_stdout.log",
+  "model_file": "2+运行结果_RUN\\run_04\\models\\fvdm_model0_20261227_233547_M0_T0_B1300_F0_bestfinal_55_mae_1.62.keras"
 }

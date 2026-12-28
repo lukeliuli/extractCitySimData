@@ -8,32 +8,32 @@
     "14,15,31,32,33": "南北向直行入口，车道长度约 12m < MIN_QUEUE_LEN_M=20m，按 CitySimDataEnhance/lane_roles 规则不提取排队",
     "16": "直行+右转混合车道，不是纯直行"
   },
-  "new_rows_raw": 41027,
-  "new_rows_filtered": 8313,
+  "new_rows_raw": 40971,
+  "new_rows_filtered": 8144,
   "new_rows_raw_by_lane": {
-    "23": 15306,
-    "22": 13196,
-    "24": 12525
+    "23": 15241,
+    "22": 13131,
+    "24": 12599
   },
   "new_rows_filtered_by_lane": {
-    "23": 3343,
-    "22": 2514,
-    "24": 2456
+    "23": 3291,
+    "22": 2462,
+    "24": 2391
   },
   "new_queued_raw": {
-    "0": 12178,
-    "1": 10179,
-    "2": 7821,
-    "3": 5134,
-    "4": 4391,
-    "5": 1324
+    "0": 12291,
+    "1": 10140,
+    "2": 7782,
+    "3": 5095,
+    "4": 4352,
+    "5": 1311
   },
   "new_queued_filtered": {
-    "1": 2302,
-    "2": 2033,
-    "3": 1823,
-    "4": 1622,
-    "5": 533
+    "1": 2263,
+    "2": 1994,
+    "3": 1784,
+    "4": 1583,
+    "5": 520
   },
   "new_ttv_min_max": [
     0.0,
@@ -80,20 +80,18 @@
       "maxAcceleration": 0.181604413479719
     }
   },
-  "augmented_full_rows": 61464,
-  "augmented_filtered_rows": 15386,
+  "augmented_full_rows": 61408,
+  "augmented_filtered_rows": 15217,
   "orig_567_revphase_filtered_rows": 7073,
-  "new_filtered_rows": 8313,
+  "new_filtered_rows": 8144,
   "cycle_id_counts_new": {
-    "-1": 208,
     "0": 38845,
-    "1": 18,
-    "2": 1956
+    "1": 2126
   },
   "trajectory_split_counts_augmented": {
-    "train": 44706,
-    "val": 10790,
-    "test": 5968,
+    "train": 45357,
+    "val": 8929,
+    "test": 7122,
     "unassigned": 0
   },
   "lane_pos_map_required": {

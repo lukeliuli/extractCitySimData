@@ -1,7 +1,7 @@
 {
   "run": 1,
-  "label": "resnetMlp_567",
-  "model": "ResNet-MLP",
+  "label": "idm_567_dt05",
+  "model": "IDM",
   "dataset": "trainsamples_lane_5_6_7_revphase_filtered.csv",
   "config": {
     "csv_path": "datasets/trainsamples_lane_5_6_7_revphase_filtered.csv",
@@ -11,8 +11,8 @@
     "lr": 0.0001,
     "unit": 128,
     "layNum": 32,
-    "dt": 0.1,
-    "model": 1,
+    "dt": 0.5,
+    "model": 0,
     "trainvalmode": 0,
     "fixdata": 0,
     "nC": 0,
@@ -24,33 +24,27 @@
   "n_val": 1415,
   "n_test": 1415,
   "test": {
-    "mae": 0.7694,
-    "mse": 1.001,
-    "rmse": 1.0262
-  },
-  "train": {
-    "mae": 0.7517,
-    "mse": 0.9749,
-    "rmse": 0.9873
+    "rmse": 1.2025,
+    "mae": 0.9506,
+    "mse": 1.446
   },
   "val": {
-    "mae": 0.7849,
-    "mse": 1.0664,
-    "rmse": 1.0221
+    "mae": 0.9857
   },
-  "best_epoch": 675,
+  "best_epoch": 22,
+  "best_val_mae": 0.9857,
   "early_stopped": true,
-  "stopped_epoch": 775,
-  "best_val_mae": 0.7849,
-  "start_time": "2026-12-26 16:34:49",
-  "end_time": "2026-12-26 16:45:55",
-  "duration_seconds": 666.0,
-  "duration_hms": "11m06s",
-  "actual_epochs": 775,
-  "seconds_per_epoch": 0.86,
-  "estimated_full_seconds": 1720.0,
-  "final_model_file": "model1_reg_20261226_163449_2000_0_1300_0_mae_0.78.keras",
+  "patience": 100,
+  "stopped_epoch": 124,
+  "start_time": "2026-12-27 22:30:39",
+  "end_time": "2026-12-27 22:37:00",
+  "duration_seconds": 381.0,
+  "duration_hms": "6m21s",
+  "actual_epochs": 124,
+  "seconds_per_epoch": 3.07,
+  "estimated_full_seconds": 6140.0,
+  "final_model_file": "idm_model0_20261227_223039_M0_T0_B1300_F0_bestfinal_22_mae_0.9857.keras",
   "completed": true,
-  "log_file": "2+运行结果_RUN\\run_01\\logs\\full_mlp_567_stdout.log",
-  "model_file": "2+运行结果_RUN\\run_01\\models\\model1_reg_20261226_163449_2000_0_1300_0_mae_0.78.keras"
+  "log_file": "2+运行结果_RUN\\run_01\\logs\\dt05_idm_567_stdout.log",
+  "model_file": "2+运行结果_RUN\\run_01\\models\\idm_model0_20261227_223039_M0_T0_B1300_F0_bestfinal_22_mae_0.9857.keras"
 }

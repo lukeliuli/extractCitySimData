@@ -1,0 +1,194 @@
+{
+  "created_at": "2026-12-28 11:48:00",
+  "note": "大 CSV 受 .gitignore(*.csv) 排除；换机后由原始轨迹+CitySimDataEnhance v4 相位按命令重生成，可用 sha256 对齐。",
+  "raw_inputs_dir_default": "E:\\myData\\Intersection A",
+  "raw_inputs": {
+    "A01": {
+      "file": "IntersectionA-01.csv",
+      "rows": 414975,
+      "size_mb": 241.8
+    },
+    "A02": {
+      "file": "IntersectionA-02.csv",
+      "rows": 331825,
+      "size_mb": 194.24
+    },
+    "A03": {
+      "file": "IntersectionA-03.csv",
+      "rows": 343344,
+      "size_mb": 200.67
+    },
+    "A05": {
+      "file": "IntersectionA-05.csv",
+      "rows": 356632,
+      "size_mb": 236.47
+    },
+    "A07": {
+      "file": "IntersectionA-07.csv",
+      "rows": 385293,
+      "size_mb": 256.21
+    },
+    "A08": {
+      "file": "IntersectionA-08.csv",
+      "rows": 372090,
+      "size_mb": 247.5
+    },
+    "A09": {
+      "file": "IntersectionA-09.csv",
+      "rows": 300304,
+      "size_mb": 199.51
+    },
+    "A10": {
+      "file": "IntersectionA-10.csv",
+      "rows": 308278,
+      "size_mb": 205.16
+    },
+    "A11": {
+      "file": "IntersectionA-11.csv",
+      "rows": 331111,
+      "size_mb": 149.36
+    },
+    "A12": {
+      "file": "IntersectionA-12.csv",
+      "rows": 189150,
+      "size_mb": 85.17
+    }
+  },
+  "citysimdataenhance_required": [
+    "l1_out/lane_signal_state_v4.csv",
+    "l1_out/phase_v4/A02/lane_signal_state_v4.csv",
+    "l1_out/phase_v4/A03/lane_signal_state_v4.csv",
+    "l1_out/phase_v4/A05/lane_signal_state_v4.csv",
+    "l1_out/phase_v4/A07/lane_signal_state_v4.csv",
+    "l1_out/phase_v4/A08/lane_signal_state_v4.csv",
+    "l1_out/phase_v4/A09/lane_signal_state_v4.csv",
+    "l1_out/phase_v4/A10/lane_signal_state_v4.csv",
+    "l1_out/phase_v4/A11/lane_signal_state_v4.csv",
+    "l1_out/phase_v4/A12/lane_signal_state_v4.csv",
+    "output_lane_time_features/lane_geometry.csv"
+  ],
+  "generated_outputs": [
+    {
+      "path": "datasets/full_multisite_v4/full_multisite_straight_v4_filtered.csv",
+      "size_mb": 72.22,
+      "sha256": "9b3f8d903ef3c2d28013e86585c21f5b6e6805161ff6e42620b8118bd7fddd53"
+    },
+    {
+      "path": "datasets/full_multisite_v4/splits/cycle/test.csv",
+      "size_mb": 14.2,
+      "sha256": "871da225bb4cd5fb73bcdd623da04cea0dc46552d15e7d674854f5a8e2958929"
+    },
+    {
+      "path": "datasets/full_multisite_v4/splits/cycle/train.csv",
+      "size_mb": 44.65,
+      "sha256": "4b74b655de30dc2bd3690d8fefccd7f9ffc3cc2c6f2036e07c1aa71d3933e7cf"
+    },
+    {
+      "path": "datasets/full_multisite_v4/splits/cycle/val.csv",
+      "size_mb": 13.36,
+      "sha256": "bda5ca5d7bc930e023ba41f6652ba1ae490130b3e975b977d932fbb0e52c5473"
+    },
+    {
+      "path": "datasets/full_multisite_v4/splits/intersection/test.csv",
+      "size_mb": 14.7,
+      "sha256": "c86c2cf2319328e0acd948d290f361757486d9da6c16ee57204490bf3473701a"
+    },
+    {
+      "path": "datasets/full_multisite_v4/splits/intersection/train.csv",
+      "size_mb": 43.4,
+      "sha256": "57adbbc09b68eade644492d2ec16a28fb96b97d710b37b1ef5c8d6f32a229e86"
+    },
+    {
+      "path": "datasets/full_multisite_v4/splits/intersection/val.csv",
+      "size_mb": 14.11,
+      "sha256": "b834866d271a5b2c40a3229a11c6f0569e6b29358364907a2284e8018c1a7598"
+    },
+    {
+      "path": "datasets/full_multisite_v4/splits/random/test.csv",
+      "size_mb": 14.44,
+      "sha256": "831ed4328262c4459a79dab13cf85a3d74b970db8451253f7eccf084ff1fe929"
+    },
+    {
+      "path": "datasets/full_multisite_v4/splits/random/train.csv",
+      "size_mb": 43.38,
+      "sha256": "57a9e954a043cab469cd5f44d91edf7aa61eaa689fdf0a014aa43abc8e4532b8"
+    },
+    {
+      "path": "datasets/full_multisite_v4/splits/random/val.csv",
+      "size_mb": 14.4,
+      "sha256": "ef53180801af459c9e5cdfe529a49e747c00ebb04eb76850a5c94ca08491ccff"
+    },
+    {
+      "path": "datasets/full_multisite_v4/splits/trajectory/test.csv",
+      "size_mb": 13.95,
+      "sha256": "80c4e3aa980e566f319dbf66f279d4fa8e40d560da6933659749f90fb2b660d3"
+    },
+    {
+      "path": "datasets/full_multisite_v4/splits/trajectory/train.csv",
+      "size_mb": 44.46,
+      "sha256": "a20c5400ca0f2670edc909a2aacccf66955e67588414f6010e79b567e76cb654"
+    },
+    {
+      "path": "datasets/full_multisite_v4/splits/trajectory/val.csv",
+      "size_mb": 13.81,
+      "sha256": "9c6926c7d02d28ea962b07366823116073fb58332e0a2250689e6b5983e2b173"
+    }
+  ],
+  "rows_total": 150677,
+  "splits": {
+    "random": {
+      "train": 90406,
+      "val": 30135,
+      "test": 30136
+    },
+    "trajectory": {
+      "train": 92664,
+      "val": 29094,
+      "test": 28919
+    },
+    "cycle": {
+      "train": 92984,
+      "val": 28795,
+      "test": 28898
+    },
+    "intersection": {
+      "train": 90466,
+      "val": 29861,
+      "test": 30350
+    }
+  },
+  "a01_alignment_check": {
+    "new_rows": 15217,
+    "existing_rows": 15217,
+    "new_by_lane": {
+      "5": 1316,
+      "6": 2608,
+      "7": 3149,
+      "22": 2462,
+      "23": 3291,
+      "24": 2391
+    },
+    "existing_by_lane": {
+      "5": 1316,
+      "6": 2608,
+      "7": 3149,
+      "22": 2462,
+      "23": 3291,
+      "24": 2391
+    }
+  },
+  "expected_zero_shot_metrics": {
+    "idm_all": {
+      "mae": 1.1868,
+      "rmse": 1.5011
+    },
+    "fvdm_all": {
+      "mae": 1.2889,
+      "rmse": 1.6336
+    },
+    "resnet_all": {
+      "mae": 1.1205,
+      "rmse": 1.445
+    }
+  }
+}

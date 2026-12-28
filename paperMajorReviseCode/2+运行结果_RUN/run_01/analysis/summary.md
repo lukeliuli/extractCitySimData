@@ -1,10 +1,10 @@
 # 运行结果分析（run_01）
 
-- 模型：ResNet-MLP
+- 模型：IDM
 - 数据集：`trainsamples_lane_5_6_7_revphase_filtered.csv`
 - 脚本：`model9idmRTlost.py`
-- 日志：2+运行结果_RUN\run_01\logs\full_mlp_567_stdout.log
-- 最终模型：2+运行结果_RUN\run_01\models\model1_reg_20261226_163449_2000_0_1300_0_mae_0.78.keras
+- 日志：2+运行结果_RUN\run_01\logs\dt05_idm_567_stdout.log
+- 最终模型：2+运行结果_RUN\run_01\models\idm_model0_20261227_223039_M0_T0_B1300_F0_bestfinal_22_mae_0.9857.keras
 
 ## 配置
 
@@ -17,8 +17,8 @@
   "lr": 0.0001,
   "unit": 128,
   "layNum": 32,
-  "dt": 0.1,
-  "model": 1,
+  "dt": 0.5,
+  "model": 0,
   "trainvalmode": 0,
   "fixdata": 0,
   "nC": 0,
@@ -33,23 +33,22 @@
 
 ## 评估结果
 
-- 训练集：MAE=0.7517，MSE=0.9749，RMSE=0.9873
-- 验证集：MAE=0.7849，MSE=1.0664，RMSE=1.0221
-- 测试集：MAE=0.7694，MSE=1.001，RMSE=1.0262
+- 验证集：MAE=0.9857，MSE=None，RMSE=None
+- 测试集：MAE=0.9506，MSE=1.446，RMSE=1.2025
 
 ## 早停 / 最佳 epoch
 
-- best_epoch：675；best_val_mae：0.7849；stopped_epoch：775；early_stopped：True
+- best_epoch：22；best_val_mae：0.9857；stopped_epoch：124；early_stopped：True
 
 ## 耗时分析
 
-- 开始时间：2026-12-26 16:34:49
-- 结束时间：2026-12-26 16:45:55
-- 总耗时：11m06s（666.0 秒）
-- 实际训练 epoch：775 / 2000
-- 平均每 epoch 耗时：0.86 秒/epoch（含编译、验证与最终测试开销）
-- 按该平均速度跑满 2000 epoch 的估计耗时：1720.0 秒（约 0.48 小时）
-- 早停前实际节省的 epoch 数：1225
+- 开始时间：2026-12-27 22:30:39
+- 结束时间：2026-12-27 22:37:00
+- 总耗时：6m21s（381.0 秒）
+- 实际训练 epoch：124 / 2000
+- 平均每 epoch 耗时：3.07 秒/epoch（含编译、验证与最终测试开销）
+- 按该平均速度跑满 2000 epoch 的估计耗时：6140.0 秒（约 1.71 小时）
+- 早停前实际节省的 epoch 数：1876
 
 ## 备注
 

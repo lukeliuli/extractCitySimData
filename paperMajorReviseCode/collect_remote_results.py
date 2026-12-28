@@ -295,7 +295,7 @@ def write_status_table(client=None):
         "|:---|:---|:---|:---|:---|:---|:---|",
         *rows,
         "",
-        "说明：训练配置统一为 `epochs=2000, lr=1e-4, patience=100 epochs, 60/20/20 random split (seed=42), batch=1300, unit=128, layNum=32, dt=0.1, trainvalmode=0`；即 32 个残差块、每块 2 个 Dense(128)（论文口径 32 residual blocks / 128 hidden units）；转弯数据集不参与本次训练/测试。",
+        "说明：训练配置统一为 `epochs=2000, lr=1e-4, patience=50 epochs, 60/20/20 random split (seed=42), batch=1300, unit=128, layNum=32, dt=0.1, trainvalmode=0`；数据集使用 A01 相位 v4（`lane_signal_state_v4.csv`）重生成并加入 `redLightRemainingTime>0` 过滤；即 32 个残差块、每块 2 个 Dense(128)（论文口径 32 residual blocks / 128 hidden units）；转弯数据集不参与本次训练/测试。",
     ]) + "\n"
     OUT_ROOT.mkdir(parents=True, exist_ok=True)
     (OUT_ROOT / "README.md").write_text(text, encoding="utf-8")

@@ -62,7 +62,8 @@ def tf_idm_simulation(
         scene_offset_full[:, 5]   # distgap_offset
     ]
     offset_scales = [2.0, 8.0, 2.0, 2.0, 2.0, 2.0]
-    offset_shifts = [-1.0, 0.0, -1.0, 0.0, -1.0, -1.0]
+    # redlightpos_offset 也采用中心对称 [-2,2]m，避免只向正方向偏移
+    offset_shifts = [-1.0, 0.0, -1.0, -1.0, -1.0, -1.0]
     
     # 批量处理偏移量（简化条件判断）
     processed_offsets = []
@@ -94,8 +95,9 @@ def tf_idm_simulation(
     car_positions = tf.where(mask_invalid, rand_neg_pos, car_positions)
     init_vanished = mask_invalid  # 初始消失车辆掩码
 
-    # 应用偏移量
+    # 应用偏移量（主车位置与车辆位置同步平移，避免匹配错车）
     car_positions += vehpos_offset[:, None]
+    main_pos = main_pos + vehpos_offset
     inter_pos += redlightpos_offset
     red_dur_sec += redlighttime_offset
 
@@ -136,9 +138,11 @@ def tf_idm_simulation(
 
         # 步骤3: IDM基础加速度计算
         v_opt = vel_in / (v0 + 1e-6)  # 避免除0
-        sqrt_vel = tf.sqrt(tf.maximum(vel_in, 1e-6))
         sqrt_ab = tf.sqrt(tf.maximum(a_max * b, 1e-6))
-        s_opt = s0 + vel_in * T + vel_in * sqrt_vel / (2 * sqrt_ab)#代码有错误，sqrt_vel不存在
+        # 标准IDM动态期望间距：s* = s0 + v*T + v*Δv/(2*sqrt(a*b))
+        # 其中 dv = v_leader - v_self，因此 Δv = v_self - v_leader = -dv
+        delta_v = -dv
+        s_opt = s0 + vel_in * T + vel_in * delta_v / (2.0 * sqrt_ab)
         
         acc_idm = a_max * (1.0 - tf.pow(v_opt, delta) - tf.square(s_opt / (gap + 1e-6)))
 
@@ -160,18 +164,19 @@ def tf_idm_simulation(
         acc = tf.where(red_hold, max_brake_acc, acc_idm) #max_brake_acc =-9.0
         acc = tf.clip_by_value(acc, max_brake_acc, a_max)  # 加速度裁剪
 
-        # 步骤6: 速度/位置更新（过滤无效车辆+位置<=0的车辆）
-        mask_pos_valid = pos_in > 0.0  # 有效位置掩码（排除负位置车辆）
+        # 步骤6: 速度/位置更新（仅过滤原始无效槽位，避免 vehpos_offset 把有效车辆平移到负位置后被误冻结）
+        mask_pos_valid = tf.logical_not(init_vanished)
         vel_update = vel_in + acc * dt
         vel_new = tf.clip_by_value(vel_update, 0.0, 50.0)  # 速度限制0~50m/s
         
-        # 位置<=0的车辆：速度置0，位置保持
+        # 原始无效槽位：速度置0，位置保持
         vel_new = tf.where(mask_pos_valid, vel_new, tf.zeros_like(vel_new))
         pos_new = tf.where(mask_pos_valid, pos_in + vel_new * dt, pos_in)
         
-        # 步骤7: 消失车辆更新（通过路口+1米判定为消失）
-        new_vanish = (pos_new > inter_pos[:, None] + 2.0) & ~vanished_in
-        step_sec = tf.cast(step, tf.float32) * dt  # 当前仿真时间
+        # 步骤7: 消失车辆更新（对齐目标口径：到达/越过停止线 inter_pos 即消失）
+        new_vanish = (pos_new >= inter_pos[:, None]) & ~vanished_in
+        # 本步更新后对应时间 (step+1)*dt，避免系统性少计一个 dt
+        step_sec = tf.cast(step + 1, tf.float32) * dt
         time_new = tf.where(new_vanish, step_sec, time_in)  # 记录通过时间
         vanished_new = tf.logical_or(vanished_in, new_vanish)
         
@@ -204,6 +209,10 @@ def tf_idm_simulation(
     # ========== 9. 提取主车通过时间 ==========
     main_vanish_time = tf.gather(time_counter, main_idx[:, None], batch_dims=1)
     main_vanish_time = tf.squeeze(main_vanish_time, axis=1)  # (batch,)
-    main_vanish_time += vanishtime_offset  # 应用时间偏移
+    main_vanished = tf.gather(vanished, main_idx[:, None], batch_dims=1)
+    main_vanished = tf.squeeze(main_vanished, axis=1)
+    # 120s内未消失时返回仿真上界，避免保持初始0造成异常小值
+    max_time = tf.cast(max_steps, tf.float32) * dt
+    main_vanish_time = tf.where(main_vanished, main_vanish_time + vanishtime_offset, max_time)
 
     return main_vanish_time
